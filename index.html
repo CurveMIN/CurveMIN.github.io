@@ -3,261 +3,2246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sang-Min Lim - CV</title>
-<link rel="stylesheet" href="index.css">
+<title>Sangmin Lim · CV & Blog</title>
+<!-- v2.3.0 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* =========================================================
+   Design tokens
+   Base: ocean blue  ·  Point: sky blue  (both from v1.1.0 water image)
+   ========================================================= */
+:root {
+  --navy-950: #081b21;
+  --navy-900: #0d2a33;
+  --navy-800: #123f4d;
+  --blue-700: #23718a;   /* blue text on white (5.5:1) */
+  --blue-600: #2b83a0;
+  --blue-500: #45b4d0;   /* main brand blue */
+  --blue-200: #abddea;
+  --blue-100: #d6eef4;
+  --blue-50:  #eef8fb;
+
+  --accent:        #45b4d0; /* sky: fills, bars, hover */
+  --accent-strong: #0f7896; /* sky text on white (5.1:1) */
+  --accent-soft:   #e4f5fa;
+  --accent-line:   #abddea; /* hover borders */
+  --sky-300:       #7fd0e6; /* sky on navy */
+  --water: url("images/wallpaper.jpg");
+
+  --ink:   #14262c;
+  --ink-2: #3a4d53;
+  --muted: #6a7c81;
+  --line:  #e2ebee;
+  --bg:    #f6f9fa;
+  --card:  #ffffff;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(8, 27, 33, .04), 0 4px 16px rgba(8, 27, 33, .06);
+  --shadow-hover: 0 10px 30px rgba(8, 27, 33, .12);
+  --topbar-h: 64px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* Page background: soft lagoon (pastel aqua / mint / periwinkle glows) */
+body {
+  background:
+    radial-gradient(55vw 55vh at 0% 0%, rgba(171, 221, 234, .38), transparent 70%),
+    radial-gradient(45vw 50vh at 100% 35%, rgba(186, 232, 222, .32), transparent 70%),
+    radial-gradient(70vw 55vh at 40% 110%, rgba(198, 220, 244, .38), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+a { color: var(--blue-700); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent-strong); }
+img { max-width: 100%; display: block; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+svg.i.i-fill { fill: currentColor; stroke: none; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* =========================================================
+   Header (top navigation)
+   ========================================================= */
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto; height: var(--topbar-h);
+  display: flex; align-items: center; gap: 28px; padding: 0 32px;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; white-space: nowrap; }
+.brand:hover { color: var(--ink); }
+.brand-mark {
+  position: relative; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(69, 180, 208, .55), rgba(18, 63, 77, .75)), var(--water) center / cover;
+  color: #fff; text-shadow: 0 1px 3px rgba(8, 27, 33, .45);
+  font-size: .78rem; font-weight: 800; letter-spacing: .02em; transition: transform .3s var(--ease);
+}
+.brand-mark::after {
+  content: ""; position: absolute; right: -3px; bottom: -3px; width: 11px; height: 11px;
+  border-radius: 50%; background: var(--sky-300); border: 2px solid #fff;
+}
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.05); }
+
+.main-nav { margin-right: auto; }
+.nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nav-tabs a {
+  position: relative; display: block; padding: 8px 14px; border-radius: 10px;
+  color: var(--ink-2); font-size: .94rem; font-weight: 600; white-space: nowrap;
+  transition: color .2s, background .2s;
+}
+.nav-tabs a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: -13px; height: 3px;
+  border-radius: 3px 3px 0 0; background: var(--accent);
+  transform: scaleX(0); transition: transform .3s var(--ease);
+}
+.nav-tabs a:hover { color: var(--accent-strong); background: var(--accent-soft); }
+.nav-tabs a:hover::after { transform: scaleX(.35); }
+.nav-tabs a.active { color: var(--blue-700); }
+.nav-tabs a.active:hover { background: var(--blue-50); }
+.nav-tabs a.active::after { transform: scaleX(1); }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.menu-btn { display: none; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); background: #fff; border-radius: 10px; color: var(--ink); }
+.menu-btn:hover { color: var(--accent-strong); border-color: var(--accent); }
+
+.lang-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.lang-toggle button {
+  border: 0; background: none; padding: 4px 12px; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+  transition: background .2s, color .2s;
+}
+.lang-toggle button:hover { color: var(--accent-strong); }
+.lang-toggle button[aria-pressed="true"] { background: var(--blue-600); color: #fff; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid transparent; border-radius: 10px;
+  padding: 10px 18px; font-weight: 600; font-size: .92rem; line-height: 1.2;
+  transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+  white-space: nowrap;
+}
+.btn-sm { padding: 7px 12px; font-size: .84rem; border-radius: 9px; }
+.btn-primary { background: var(--blue-600); color: #fff; }
+.btn-primary:hover { background: var(--accent); color: var(--navy-950); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(69, 180, 208, .4); }
+.btn-accent { background: var(--accent); color: var(--navy-950); }
+.btn-accent:hover { background: var(--sky-300); color: var(--navy-950); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(69, 180, 208, .4); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--ink-2); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+.btn-danger:hover { border-color: #d64545; color: #c03030; }
+
+.demo-banner {
+  display: none; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 7px 16px; font-size: .82rem; color: var(--accent-strong);
+  background: var(--accent-soft); border-bottom: 1px solid var(--accent-line);
+}
+body.is-admin .demo-banner { display: flex; }
+
+/* =========================================================
+   Layout
+   ========================================================= */
+.main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 36px 32px 24px; }
+.layout:not(.with-aside) .view { margin: 0 auto; width: 100%; }
+.view.is-home { max-width: 1080px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.layout.with-aside { grid-template-columns: minmax(0, 1fr) 260px; }
+.view { min-width: 0; max-width: 880px; animation: fadeUp .45s var(--ease); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.aside { display: none; }
+.layout.with-aside .aside { display: block; }
+
+.footer { position: relative; margin-top: 40px; background: #fff; }
+.footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(171, 221, 234, .2), rgba(171, 221, 234, .9) 25%, rgba(186, 232, 222, .9) 55%, rgba(198, 220, 244, .9) 80%, rgba(198, 220, 244, .2));
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 22px 32px 28px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  color: var(--muted); font-size: .82rem;
+}
+.footer-icons { display: flex; align-items: center; gap: 4px; }
+.foot-icon {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  border: 0; background: none; color: var(--muted); transition: color .2s, background .2s, transform .2s;
+}
+.foot-icon:hover { color: var(--accent-strong); background: var(--accent-soft); transform: translateY(-2px); }
+.foot-icon.is-admin { color: var(--accent-strong); }
+
+/* =========================================================
+   Home (self-introduction)
+   ========================================================= */
+.intro {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 56px; align-items: center; padding: 28px 0 64px;
+}
+.intro h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 3.7rem); line-height: 1.14; letter-spacing: -.035em; }
+.intro h1 .hl { background: linear-gradient(transparent 64%, rgba(69, 180, 208, .3) 64%); padding: 0 .06em; }
+.intro-lead { margin: 22px 0 0; font-size: 1.14rem; line-height: 1.75; color: var(--ink-2); max-width: 34em; }
+.keywords { margin-top: 22px; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.intro-actions.center { justify-content: center; }
+
+.intro-photo { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 4 / 5; }
+.intro-photo::before {
+  content: ""; position: absolute; inset: 20px -20px -20px 20px; border-radius: 30px;
+  background:
+    linear-gradient(200deg, rgba(69, 180, 208, .35), rgba(18, 63, 77, .55)),
+    var(--water) center / cover;
+  transition: transform .45s var(--ease);
+}
+.intro-photo::after {
+  content: ""; position: absolute; top: -26px; left: -26px; width: 96px; height: 96px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d6f1f8, var(--accent) 70%); opacity: .9; transition: transform .45s var(--ease);
+}
+.photo-btn {
+  position: relative; z-index: 1; display: block; width: 100%; height: 100%;
+  border: 0; padding: 0; border-radius: 30px; overflow: hidden; background: var(--blue-50);
+  box-shadow: 0 20px 50px rgba(8, 27, 33, .22);
+}
+.photo-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.intro-photo:hover::before { transform: translate(6px, 6px); }
+.intro-photo:hover::after { transform: scale(1.12); }
+.intro-photo:hover .photo-btn img { transform: scale(1.05); }
+.status-pill {
+  position: absolute; z-index: 2; left: -18px; bottom: 30px;
+  display: flex; align-items: center; gap: 9px; padding: 9px 16px;
+  background: #fff; border-radius: 999px; box-shadow: var(--shadow-hover);
+  font-size: .86rem; font-weight: 600; color: var(--ink);
+}
+.pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 1.8s ease-out infinite; }
+@keyframes ping { to { transform: scale(2.8); opacity: 0; } }
+
+/* placeholder text (to be filled in) */
+.ph { color: var(--muted); background: rgba(69, 180, 208, .07); border: 1px dashed var(--accent-line); border-radius: 6px; padding: 0 6px; font-weight: inherit; }
+.attitude .ph { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(127, 208, 230, .65); }
+
+/* Current goal (shares the .attitude look) */
+.attitude.goal::before { content: none; }
+.attitude.goal { padding: 48px 56px 40px; }
+.attitude .goal-text { position: relative; margin: 0; color: #fff; max-width: none; font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.55; letter-spacing: -.01em; }
+.goal-kw { color: var(--sky-300); background: linear-gradient(transparent 68%, rgba(127, 208, 230, .22) 68%); padding: 0 .08em; }
+.goal-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; }
+.goal-date { display: inline-flex; align-items: center; gap: 9px; font-size: .88rem; color: var(--blue-100); font-variant-numeric: tabular-nums; }
+.goal-toggle {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .08); color: #fff;
+  font-size: .88rem; font-weight: 600; transition: background .2s, border-color .2s, color .2s;
+}
+.goal-toggle:hover { background: var(--accent); border-color: var(--accent); color: var(--navy-950); }
+.goal-toggle svg.i { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.goal-toggle[aria-expanded="true"] svg.i { transform: rotate(180deg); }
+.goal-archive { margin-top: 20px; animation: fadeUp .35s var(--ease); }
+.goal-archive .badge .pulse { width: 7px; height: 7px; }
+
+/* Attitude */
+.attitude {
+  position: relative; overflow: hidden; border-radius: 24px; padding: 56px 56px 48px 64px; color: #fff;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(69, 180, 208, .4), transparent 45%),
+    linear-gradient(135deg, rgba(8, 27, 33, .93) 20%, rgba(18, 63, 77, .78) 70%, rgba(43, 131, 160, .62)),
+    var(--water) center / cover;
+}
+.attitude::before {
+  content: "\201C"; position: absolute; top: -6px; left: 22px;
+  font-family: Georgia, serif; font-size: 8rem; line-height: 1; color: var(--sky-300);
+}
+.attitude blockquote { position: relative; margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.5; letter-spacing: -.01em; }
+.attitude p { position: relative; margin: 18px 0 0; color: var(--blue-100); font-size: 1rem; max-width: 40em; }
+
+/* Strengths */
+.strengths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.strength {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 24px 26px; box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.strength::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+}
+.strength:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent-line); }
+.strength:hover::after { transform: scaleX(1); }
+.strength-no { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; color: var(--blue-100); line-height: 1; transition: color .3s; }
+.strength:hover .strength-no { color: var(--accent); }
+.strength h3 { margin: 14px 0 8px; font-size: 1.1rem; }
+.strength p { margin: 0; font-size: .92rem; color: var(--ink-2); }
+
+
+/* =========================================================
+   Content blocks
+   ========================================================= */
+.page-head { margin-bottom: 28px; }
+.page-head h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; }
+.page-head p { margin: 6px 0 0; color: var(--muted); }
+
+.block { margin-bottom: 44px; }
+.block-title { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 1.3rem; letter-spacing: -.01em; }
+.block-title::after { content: ""; flex: 1; height: 1px; background: var(--line); margin-left: 8px; }
+.block-title .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); transform: rotate(45deg); flex: none; }
+.lead { font-size: 1.04rem; color: var(--ink-2); margin: 0 0 18px; }
+
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--blue-50); color: var(--blue-700);
+  font-size: .88rem; font-weight: 500; border: 1px solid var(--blue-100);
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.chip:hover { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent-line); transform: translateY(-1px); }
+button.chip { cursor: pointer; }
+.chip.active { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+.chip.active:hover { background: var(--accent); color: var(--navy-950); border-color: var(--accent); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px 26px; box-shadow: var(--shadow);
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent-line); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.card-icon {
+  width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none;
+  background: var(--blue-50); color: var(--blue-600); transition: background .25s, color .25s;
+}
+.card:hover .card-icon { background: var(--accent-soft); color: var(--accent-strong); }
+.card-head h3 { margin: 0; font-size: 1.05rem; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(var(--blue-200), var(--line));
+}
+.tl-item {
+  position: relative; margin-bottom: 18px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 24px; box-shadow: var(--shadow);
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.tl-item::before {
+  content: ""; position: absolute; left: -27px; top: 26px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--blue-500);
+  transition: border-color .25s, transform .25s;
+}
+.tl-item:hover { transform: translateX(4px); box-shadow: var(--shadow-hover); border-color: var(--accent-line); }
+.tl-item:hover::before { border-color: var(--accent); transform: scale(1.2); }
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.tl-title { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.period {
+  flex: none; font-size: .8rem; font-weight: 600; color: var(--blue-700);
+  background: var(--blue-50); padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tl-org { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+.tl-sub { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.tl-sub > li { padding: 12px 14px; border-radius: 10px; background: var(--bg); border-left: 3px solid var(--blue-200); transition: border-color .25s, background .25s; }
+.tl-sub > li:hover { border-left-color: var(--accent); background: var(--accent-soft); }
+.tl-sub .tl-head { align-items: center; }
+.tl-sub strong { font-size: .95rem; }
+.tl-sub p { margin: 4px 0 0; font-size: .9rem; color: var(--ink-2); }
+.bullets { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); font-size: .94rem; }
+.bullets li { margin: 5px 0; }
+.bullets li::marker { color: var(--blue-500); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-strong);
+}
+.badge svg.i { width: 14px; height: 14px; }
+.badge-link { background: #eaf6fa; color: var(--blue-700); text-decoration: none; transition: background .2s, color .2s; }
+.badge-link:hover { background: var(--accent); color: var(--navy-950); }
+
+.sub-label { margin: 22px 0 12px; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+.simple-list { list-style: none; margin: 0; padding: 0; }
+.simple-list li { padding: 10px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.simple-list li:last-child { border-bottom: 0; }
+.simple-list .muted { display: block; color: var(--muted); font-size: .86rem; }
+
+.skill-group + .skill-group { margin-top: 16px; }
+.skill-group h4 { margin: 0 0 8px; font-size: .9rem; color: var(--ink-2); }
+
+.award-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.award-list li {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: border-color .25s, transform .25s var(--ease);
+}
+.award-list li:hover { border-color: var(--accent); transform: translateX(4px); }
+.award-list .card-icon { background: var(--accent-soft); color: var(--accent-strong); }
+.award-list strong { display: block; }
+.award-list span { color: var(--muted); font-size: .9rem; }
+
+/* =========================================================
+   Blog
+   ========================================================= */
+.blog-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px; }
+.search {
+  display: flex; align-items: center; gap: 8px; flex: 1 1 220px; max-width: 320px;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search:focus-within { border-color: var(--blue-500); box-shadow: 0 0 0 3px var(--blue-50); }
+.search svg { color: var(--muted); }
+.search input { border: 0; outline: 0; background: none; padding: 9px 0; width: 100%; }
+.filter-note { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); margin-bottom: 14px; }
+.filter-note button { border: 0; background: none; color: var(--accent-strong); font-weight: 600; padding: 0; }
+
+.post-list { display: grid; gap: 16px; }
+.post-card {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.post-card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; z-index: 1;
+  background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .35s var(--ease);
+}
+.post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent-line); }
+.post-card:hover::before { transform: scaleY(1); }
+.post-card.is-private { background: repeating-linear-gradient(135deg, #fff, #fff 12px, #fafbfc 12px, #fafbfc 24px); }
+.post-card-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; padding: 22px 24px; color: inherit; }
+.post-card-link:hover { color: inherit; }
+.post-card h3 { margin: 6px 0 6px; font-size: 1.18rem; line-height: 1.4; transition: color .2s; }
+.post-card:hover h3 { color: var(--accent-strong); }
+.excerpt { margin: 0; color: var(--ink-2); font-size: .93rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.post-thumb { width: 150px; height: 104px; border-radius: 10px; overflow: hidden; background: var(--blue-50); align-self: center; }
+.post-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.post-card:hover .post-thumb img { transform: scale(1.06); }
+.meta-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 22px; }
+.cat-label { font-size: .78rem; font-weight: 700; color: var(--blue-700); letter-spacing: .02em; border: 0; background: none; padding: 0; }
+button.cat-label:hover { color: var(--accent-strong); }
+.lock-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 600; color: var(--muted); background: #eef1f2; padding: 2px 8px; border-radius: 999px; }
+.lock-badge svg.i { width: 12px; height: 12px; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; font-size: .82rem; color: var(--muted); }
+.post-meta .tag { color: var(--muted); cursor: pointer; transition: color .2s; }
+.post-meta .tag:hover { color: var(--accent-strong); }
+.card-admin { position: absolute; top: 14px; right: 16px; z-index: 2; }
+.post-card.has-admin .post-thumb { margin-top: 26px; }
+
+.pager { display: flex; justify-content: center; gap: 6px; margin-top: 28px; }
+.pager button {
+  min-width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fff;
+  font-weight: 600; font-size: .88rem; color: var(--ink-2); transition: all .2s;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent-strong); }
+.pager button[aria-current="page"] { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+.pager button:disabled { opacity: .4; cursor: default; }
+
+.empty {
+  text-align: center; padding: 60px 20px; color: var(--muted);
+  border: 2px dashed var(--line); border-radius: var(--radius); background: #fff;
+}
+.empty-slot { min-height: 120px; border: 2px dashed var(--line); border-radius: var(--radius); background: #fff; }
+.empty svg.i { width: 36px; height: 36px; color: var(--blue-200); margin: 0 auto 10px; display: block; }
+
+/* Visibility switch */
+.vis-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line); background: #fff; border-radius: 999px;
+  padding: 4px 12px 4px 5px; font-size: .8rem; font-weight: 600; color: var(--blue-700);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.vis-toggle:hover { border-color: var(--accent); }
+.vis-track { position: relative; width: 32px; height: 18px; border-radius: 999px; background: var(--blue-500); transition: background .25s; }
+.vis-knob { position: absolute; top: 2px; left: 16px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: left .25s var(--ease); }
+.vis-label { display: inline-flex; align-items: center; gap: 4px; }
+.vis-label svg.i { width: 14px; height: 14px; }
+.vis-toggle.is-private { color: var(--muted); }
+.vis-toggle.is-private .vis-track { background: #b8c4c8; }
+.vis-toggle.is-private .vis-knob { left: 2px; }
+
+/* Aside */
+.aside-sticky { position: sticky; top: calc(var(--topbar-h) + 24px); display: grid; gap: 28px; }
+.aside h4 { margin: 0 0 12px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.aside-list { list-style: none; margin: 0; padding: 0; }
+.aside-list li { border-bottom: 1px solid var(--line); }
+.aside-list a, .aside-list button {
+  display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+  padding: 9px 0; font-size: .9rem; color: var(--ink-2); background: none; border: 0;
+  transition: color .2s, padding-left .25s var(--ease);
+}
+.aside-list a:hover, .aside-list button:hover { color: var(--accent-strong); padding-left: 6px; }
+.aside-list .count { color: var(--muted); font-size: .8rem; }
+.aside-list .ttl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-cloud .chip { font-size: .8rem; padding: 4px 10px; }
+
+/* Post view */
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); margin-bottom: 18px; }
+.back-link:hover { color: var(--accent-strong); }
+.post-header { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+.post-header h1 { margin: 8px 0 0; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.3; letter-spacing: -.02em; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); }
+.admin-bar .spacer { flex: 1; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.post-nav a {
+  display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+  transition: border-color .2s, transform .25s var(--ease);
+}
+.post-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.post-nav small { display: block; color: var(--muted); font-size: .78rem; margin-bottom: 2px; }
+.post-nav .next { text-align: right; grid-column: 2; }
+
+/* Rich content (post + editor share this) */
+.post-content { font-size: 1.04rem; line-height: 1.85; color: var(--ink); }
+.post-content > :first-child { margin-top: 0; }
+.post-content p { margin: 0 0 1em; }
+.post-content h2 { font-size: 1.5rem; margin: 1.8em 0 .6em; line-height: 1.35; letter-spacing: -.01em; }
+.post-content h3 { font-size: 1.2rem; margin: 1.5em 0 .5em; line-height: 1.4; }
+.post-content h2::before { content: ""; display: inline-block; width: 6px; height: .9em; margin-right: 10px; border-radius: 2px; background: var(--accent); vertical-align: -1px; }
+.post-content blockquote {
+  margin: 1.4em 0; padding: 14px 20px; border-left: 4px solid var(--blue-500);
+  background: var(--blue-50); border-radius: 0 10px 10px 0; color: var(--ink-2);
+}
+.post-content ul, .post-content ol { padding-left: 1.4em; margin: 0 0 1em; }
+.post-content li::marker { color: var(--blue-600); }
+.post-content a { color: var(--blue-700); text-decoration: underline; text-decoration-color: var(--blue-200); text-underline-offset: 3px; }
+.post-content a:hover { color: var(--accent-strong); text-decoration-color: var(--accent); }
+.post-content hr { border: 0; height: 1px; background: var(--line); margin: 2.2em auto; width: 60%; position: relative; overflow: visible; }
+.post-content hr::after { content: "◆"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); font-size: .7rem; color: var(--accent); background: var(--bg); padding: 0 10px; }
+.editor .post-content hr::after { background: #fff; }
+.post-content code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .88em; background: var(--blue-50); color: var(--navy-800); padding: 2px 6px; border-radius: 6px; }
+.post-content pre { background: var(--navy-950); color: #d9f1f7; padding: 16px 18px; border-radius: 12px; overflow-x: auto; }
+.post-content pre code { background: none; color: inherit; padding: 0; }
+.post-content figure.post-img { margin: 1.6em auto; }
+.post-content figure.post-img img { width: 100%; border-radius: 10px; }
+.post-content figure.size-s { width: 40%; }
+.post-content figure.size-m { width: 70%; }
+.post-content figure.size-l { width: 100%; }
+.post-content img { border-radius: 10px; }
+
+/* =========================================================
+   Editor
+   ========================================================= */
+.editor { max-width: 920px; }
+.editor-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.editor-top-left { display: flex; align-items: baseline; gap: 12px; }
+.editor-top-left h1 { margin: 0; font-size: 1.3rem; }
+.draft-status { font-size: .8rem; color: var(--muted); }
+.editor-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.file-btn { cursor: pointer; }
+.file-btn input { display: none; }
+
+.editor-toolbar {
+  position: sticky; top: calc(var(--topbar-h) + 8px); z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 6px 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.tb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
+.tb-btn {
+  position: relative; min-width: 34px; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  font-size: .92rem; font-weight: 600; color: var(--ink-2); transition: background .15s, color .15s;
+}
+.tb-btn:hover { background: var(--accent-soft); color: var(--accent-strong); }
+.tb-btn[aria-pressed="true"] { background: var(--blue-50); color: var(--blue-700); }
+.tb-btn.tb-photo { background: var(--blue-50); color: var(--blue-700); padding: 0 12px; }
+.tb-btn.tb-photo:hover { background: var(--accent); color: var(--navy-950); }
+.tb-select { height: 34px; border: 1px solid transparent; border-radius: 8px; background: none; padding: 0 6px; font-size: .86rem; color: var(--ink-2); cursor: pointer; }
+.tb-select:hover { background: var(--accent-soft); }
+.tb-color-bar { position: absolute; left: 9px; right: 9px; bottom: 6px; height: 3px; border-radius: 2px; }
+.tb-pop {
+  position: absolute; top: 40px; left: 0; z-index: 5; display: none;
+  grid-template-columns: repeat(6, 24px); gap: 6px; padding: 10px; background: #fff;
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-hover);
+}
+.tb-pop.open { display: grid; }
+.tb-wrap { position: relative; }
+.swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .1); padding: 0; transition: transform .15s; }
+.swatch:hover { transform: scale(1.15); }
+
+.editor-paper {
+  position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 36px 56px 30px; min-height: 60vh;
+}
+.ed-cat {
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: .84rem; width: 220px; max-width: 100%;
+  color: var(--blue-700); background: var(--blue-50); outline: 0; transition: border-color .2s;
+}
+.ed-cat:focus { border-color: var(--blue-500); }
+.ed-title {
+  display: block; width: 100%; border: 0; outline: 0; background: none;
+  font-size: 2rem; font-weight: 700; letter-spacing: -.02em; padding: 18px 0 14px; color: var(--ink);
+}
+.ed-title::placeholder { color: #b3c0c4; }
+.ed-divider { height: 1px; background: var(--line); margin-bottom: 26px; }
+.ed-body { position: relative; min-height: 380px; outline: 0; padding-bottom: 20px; }
+.ed-body.is-empty::before { content: attr(data-ph); position: absolute; top: 0; left: 0; color: #b3c0c4; pointer-events: none; }
+.ed-body img { cursor: pointer; }
+.ed-body img.is-selected { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ed-body.drag-over { background: var(--blue-50); border-radius: 10px; outline: 2px dashed var(--blue-500); }
+.ed-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 10px; }
+.ed-tags .chip { padding: 4px 6px 4px 12px; }
+.ed-tags .chip button { border: 0; background: none; padding: 0 4px; color: inherit; font-size: 1rem; line-height: 1; }
+.ed-tags input { border: 0; outline: 0; flex: 1; min-width: 160px; padding: 6px 4px; font-size: .9rem; }
+.img-tools { position: absolute; z-index: 6; display: flex; gap: 2px; padding: 4px; background: var(--navy-950); border-radius: 10px; box-shadow: var(--shadow-hover); }
+.img-tools[hidden] { display: none; }
+.img-tools button { border: 0; background: none; color: #fff; font-size: .8rem; font-weight: 600; padding: 6px 10px; border-radius: 7px; }
+.img-tools button:hover { background: var(--accent); color: var(--navy-950); }
+.img-tools button[aria-pressed="true"] { background: rgba(255, 255, 255, .18); }
+
+/* =========================================================
+   Modal / toast
+   ========================================================= */
+.modal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 20px; }
+.modal.open { display: grid; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(8, 27, 33, .62); backdrop-filter: blur(3px); animation: fade .25s; }
+.modal-box {
+  position: relative; background: #fff; border-radius: 18px; max-width: 460px; width: 100%;
+  padding: 28px 28px 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); animation: pop .3s var(--ease);
+}
+.modal-box h2 { margin: 0 0 10px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+.modal-box p { margin: 0 0 10px; color: var(--ink-2); font-size: .94rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.photo-box { position: relative; animation: pop .3s var(--ease); }
+.photo-box img { max-width: min(80vw, 520px); max-height: 80vh; border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.modal-close {
+  position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0;
+  background: #fff; color: var(--ink); font-size: 1.3rem; line-height: 1; box-shadow: var(--shadow);
+}
+.modal-close:hover { background: var(--accent); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 120;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--navy-950); color: #fff; padding: 11px 18px; border-radius: 12px;
+  font-size: .9rem; box-shadow: var(--shadow-hover); transition: opacity .25s, transform .3s var(--ease);
+  border-left: 4px solid var(--accent);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1100px) {
+  .layout.with-aside { grid-template-columns: minmax(0, 1fr); }
+  .layout.with-aside .aside { display: none; }
+}
+@media (max-width: 900px) {
+  .menu-btn { display: inline-grid; }
+  .header-inner { padding: 0 20px; gap: 12px; }
+  .header-actions { margin-left: auto; }
+  .main-nav { margin: 0; }
+  .nav-tabs {
+    position: absolute; top: var(--topbar-h); left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 10px 16px 16px; background: #fff;
+    border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px rgba(8, 27, 33, .1);
+  }
+  body.nav-open .nav-tabs { display: flex; animation: fadeUp .25s var(--ease); }
+  .nav-tabs a { padding: 12px 14px; }
+  .nav-tabs a::after { display: none; }
+  .nav-tabs a.active { background: var(--blue-50); box-shadow: inset 3px 0 0 var(--accent); }
+  .main { padding-left: 20px; padding-right: 20px; }
+  .footer-inner { padding-left: 20px; padding-right: 20px; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 24px; }
+  .intro-photo { order: -1; width: min(72%, 290px); }
+  .strengths { grid-template-columns: minmax(0, 1fr); }
+  .attitude { padding: 48px 26px 34px 30px; }
+  .attitude.goal { padding: 34px 26px 30px; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .editor-paper { padding: 24px 20px; }
+  .ed-title { font-size: 1.6rem; }
+}
+@media (max-width: 560px) {
+  .tl-head { flex-direction: column; gap: 6px; }
+  .post-card-link { grid-template-columns: minmax(0, 1fr); }
+  .post-thumb { width: 100%; height: 160px; order: -1; }
+  .post-card.has-admin .post-thumb { margin-top: 30px; }
+  .post-content figure.size-s, .post-content figure.size-m { width: 100%; }
+  .timeline { padding-left: 22px; }
+  .tl-item::before { left: -22px; }
+  .timeline::before { left: 4px; }
+  .status-pill { left: 50%; transform: translateX(-50%); bottom: -18px; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  .brand-text { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
 </head>
 <body>
-  <aside class="sidebar">
-    <svg class="sidebar-landscape" viewBox="0 0 260 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#081b21"/>
-          <stop offset="42%" stop-color="#123f4d"/>
-          <stop offset="70%" stop-color="#2b83a0"/>
-          <stop offset="100%" stop-color="#45b4d0"/>
-        </linearGradient>
-        <linearGradient id="lakeGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1a5f72"/>
-          <stop offset="55%" stop-color="#45b4d0"/>
-          <stop offset="100%" stop-color="#0d2a30"/>
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="260" height="900" fill="url(#skyGradient)"/>
-      <polygon points="0,560 40,500 90,545 140,470 190,530 230,500 260,540 260,900 0,900"
-               fill="#1f5a6b" opacity="0.55"/>
-      <path d="M0,640 L20,600 L30,630 L45,585 L58,625 L72,590 L85,630 L100,595 L115,635
-               L130,600 L145,632 L160,590 L175,628 L190,598 L205,635 L220,600 L235,630
-               L250,595 L260,625 L260,900 L0,900 Z" fill="#163f4c" opacity="0.85"/>
-      <path d="M0,720 L25,660 L40,705 L60,650 L80,700 L100,655 L120,708 L140,652
-               L160,702 L180,658 L200,706 L220,655 L240,700 L260,660 L260,900 L0,900 Z"
-            fill="#0a262e"/>
-      <rect x="0" y="760" width="260" height="140" fill="url(#lakeGradient)"/>
-      <g stroke="#45b4d0" stroke-width="2" opacity="0.3">
-        <line x1="20" y1="800" x2="90" y2="800"/>
-        <line x1="120" y1="820" x2="210" y2="820"/>
-        <line x1="40" y1="845" x2="140" y2="845"/>
-        <line x1="160" y1="865" x2="240" y2="865"/>
-      </g>
-    </svg>
-    <img class="profile-photo" src="images/profile.jpg" alt="Sang-Min Lim" id="profilePhotoTrigger" role="button" tabindex="0" aria-label="View larger photo">
-    <h1 class="sidebar-name">Sang-Min Lim</h1>
-    <nav class="sidebar-nav">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#interests">Research Interests</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Research Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#awards">Awards</a></li>
-      </ul>
-    </nav>
-  </aside>
 
-  <div class="side-accent-right" aria-hidden="true"></div>
-
-  <main class="content">
-    <section id="about" class="section">
-      <div class="name-row">
-        <h2 class="big-name">Sang-Min Lim</h2>
-        <p class="contact-line">pierre02@catholic.ac.kr</p>
-      </div>
-      <p class="role-line">Undergraduate Researcher, <br>Biomedical Software Engineering — The Catholic University of Korea</p>
-      <p class="about-text">
-        Undergraduate researcher in Biomedical Software Engineering with hands-on experience in national
-        claims data analysis (HIRA) and clinical prediction modeling. Skilled in R and Python for
-        large-scale health data processing, with a research focus on clinical decision support systems
-        (CDSS) and digital healthcare innovation. Aiming to continue research in medical AI and clinical
-        decision support through a hospital-affiliated graduate program.
-      </p>
-      <div class="social-links">
-        <span class="icon-link disabled" aria-label="GitHub (coming soon)" title="GitHub profile coming soon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56
-            0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71
-            1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55
-            -2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05
-            0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18
-            .64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.4-5.25 5.69
-            .42.36.79 1.08.79 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12
-            C23.5 5.65 18.35.5 12 .5Z"/>
-          </svg>
-        </span>
-        <a href="mailto:pierre02@catholic.ac.kr" aria-label="Email" class="icon-link">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="M3 6l9 7 9-7"/>
-          </svg>
+<!-- ================= Page ================= -->
+<div class="page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/home" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-text" data-i18n="name">Sangmin Lim</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-tabs" id="navTabs">
+          <li><a href="#/home" data-nav="home" data-i18n="nav.home"></a></li>
+          <li><a href="#/background" data-nav="background" data-i18n="nav.background"></a></li>
+          <li><a href="#/research" data-nav="research" data-i18n="nav.research"></a></li>
+          <li><a href="#/blog" data-nav="blog" data-i18n="nav.blog"></a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-accent btn-sm" id="writeBtn" href="#/write" hidden>
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>
+          <span data-i18n="admin.write"></span>
         </a>
-      </div>
-      <p class="social-note">GitHub profile coming soon</p>
-    </section>
-
-    <hr class="divider">
-
-    <section id="interests" class="section">
-      <h3 class="section-title">Research Interests</h3>
-      <ul class="skills-list">
-        <li>Clinical Data Science & Predictive Modeling</li>
-        <li>Digital Health Care & Healthcare Services</li>
-        <li>Medical AI</li>
-      </ul>
-    </section>
-
-    <hr class="divider">
-
-    <section id="education" class="section">
-      <h3 class="section-title">Education</h3>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Biomedical Chemistry Engineering</h4>
-          <p class="entry-org">College of Biomedical Sciences and Bioengineering, Bucheon · The Catholic University of Korea</p>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ko" aria-pressed="false">KO</button>
         </div>
-        <div class="entry-period">2021.03 - 2021.12, 2024.03 - Present</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Double Major in Biomedical Software Engineering</h4>
-          <p class="entry-org">College of Biomedical Sciences and Bioengineering, Bucheon · The Catholic University of Korea</p>
-          <p class="entry-desc">
-            Bridging biomedical domain knowledge with software engineering and machine learning coursework.
-          </p>
-        </div>
-        <div class="entry-period">2025.09 - Present</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Undergraduate Thesis: Real-World Evidence for Defining Standard of Care in Rare Skin Disease Using HIRA Data</h4>
-          <p class="entry-org">Advisor: Hyo Jung Kim, Assistant Professor, Dept. of Biomedical Software Engineering, The Catholic University of Korea</p>
-        </div>
-        <div class="entry-period">2026.03 - Present</div>
-      </div>
-    </section>
-
-    <hr class="divider">
-
-    <section id="experience" class="section">
-      <h3 class="section-title">Research Experience</h3>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Undergraduate Research Assistant</h4>
-          <p class="entry-org">PHI Lab, The Catholic University of Korea</p>
-          <p class="entry-desc">
-            Conducting nationwide retrospective cohort research on Severe Cutaneous Adverse Reactions
-            (SJS/TEN) using 15 years of HIRA national claims data. Presented ongoing research to a visiting
-            delegation from the University of Cincinnati during Global Healthcare Mobility Week (Mar 2026)
-            and guided the 3-day exchange program comparing Korean and U.S. healthcare systems.
-          </p>
-        </div>
-        <div class="entry-period">2025.12 - Present</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Vital-only Septic Shock Prediction</h4>
-          <p class="entry-org">Industry–Academic Medical AI Design, Dept. of Biomedical Software Engineering · Best Project Award</p>
-          <p class="entry-desc">
-            Implemented Sepsis-3 criteria in SQL on MIMIC-IV ICU data, engineered rolling-window vital-sign
-            features, and trained XGBoost models to predict SOFA-component lab values. Conducted an ablation
-            study across three pipeline architectures, identifying error propagation as a key
-            performance-limiting factor.
-          </p>
-        </div>
-        <div class="entry-period">2026.03 - 2026.06</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Nationwide Epidemiology and Economic Burden of SJS/TEN in Korea: A 15-Year Claims-Based Analysis</h4>
-          <p class="entry-org">PHI Lab, Collaborative Project with Chonnam National University</p>
-          <p class="entry-desc">
-            Analyzed demographic and clinical characteristics of Stevens–Johnson Syndrome and Toxic
-            Epidermal Necrolysis (SJS/TEN) patients using 15 years of HIRA national claims data; assessed
-            baseline comorbidity burden using the Charlson Comorbidity Index (CCI) and R (data.table,
-            tidyverse, ggplot2, comorbidity) for processing and visualization.
-          </p>
-        </div>
-        <div class="entry-period">2026.02 - 2026.06</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Local Large Language Model Deployment and Inference Optimization</h4>
-          <p class="entry-org">Problem-Based Learning (PBL), Dept. of Biomedical Software Engineering</p>
-          <p class="entry-desc">
-            Deployed and optimized a local LLM inference environment using OpenWebUI and Ollama.
-          </p>
-        </div>
-        <div class="entry-period">2025.12</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-main">
-          <h4 class="entry-title">Development of a Nanorod-Based Fluorescence Sensor for mRNA Detection Related to Alzheimer's Disease</h4>
-          <p class="entry-org">Research Student, Dept. of Biomedical-Chemical Engineering · Merit Award</p>
-          <p class="entry-desc">
-            Fabricated nanorods via electrochemical deposition and optimized deposition conditions for a
-            fluorescence-based mRNA detection sensor targeting Alzheimer's disease biomarkers. Presented as
-            a poster at 2025 BMCE.
-          </p>
-        </div>
-        <div class="entry-period">2025.09 - 2025.11</div>
-      </div>
-    </section>
-
-    <hr class="divider">
-
-    <section id="skills" class="section">
-      <h3 class="section-title">Skills</h3>
-
-      <div class="skills-group">
-        <h4 class="skills-subtitle">Programming & Data Analysis</h4>
-        <ul class="skills-list">
-          <li>Python (pandas, NumPy, scikit-learn, TensorFlow)</li>
-          <li>R (data.table, tidyverse, ggplot2, comorbidity)</li>
-          <li>SQL</li>
-        </ul>
-      </div>
-
-      <div class="skills-group">
-        <h4 class="skills-subtitle">Research Methods</h4>
-        <ul class="skills-list">
-          <li>Nationwide claims-data (HIRA) cohort study design</li>
-          <li>Clinical prediction modeling (XGBoost, time-series feature engineering)</li>
-          <li>Cross-institutional collaboration & poster presentation</li>
-        </ul>
-      </div>
-    </section>
-
-    <hr class="divider">
-
-    <section id="awards" class="section">
-      <h3 class="section-title">Awards</h3>
-      <ul class="awards-list">
-        <li>Best Project Award — Vital-only Septic Shock Prediction, Industry–Academic Medical AI Design (2026)</li>
-        <li>Merit Award — Development of a Nanorod-Based Fluorescence Sensor for mRNA Detection (2025)</li>
-      </ul>
-    </section>
-  </main>
-
-  <div class="photo-modal" id="photoModal" aria-hidden="true">
-    <div class="photo-modal-backdrop" data-close></div>
-    <div class="photo-modal-content" role="dialog" aria-modal="true" aria-label="Profile photo">
-      <button class="photo-modal-close" type="button" aria-label="Close" data-close>&times;</button>
-      <div class="photo-modal-zoom-wrap">
-        <img src="images/profile.jpg" alt="Sang-Min Lim" class="photo-modal-img" id="photoModalImg">
-      </div>
-      <div class="photo-modal-controls">
-        <button type="button" id="zoomOutBtn" aria-label="Zoom out">−</button>
-        <span id="zoomLevel">100%</span>
-        <button type="button" id="zoomInBtn" aria-label="Zoom in">+</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="navTabs">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
     </div>
+  </header>
+  <div class="demo-banner" id="demoBanner">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+    <span data-i18n="admin.banner"></span>
+    <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn" data-i18n="admin.logout"></button>
   </div>
 
-  <script src="index.js" defer></script>
+  <main class="main">
+    <div class="layout" id="layout">
+      <div class="view" id="view"></div>
+      <aside class="aside" id="aside"></aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 <span data-i18n="name">Sangmin Lim</span> · v2.3.0</span>
+      <div class="footer-icons">
+        <a class="foot-icon" href="mailto:pierre9521@gmail.com" aria-label="Email" title="pierre9521@gmail.com">
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+        </a>
+        <a class="foot-icon" href="https://github.com/CurveMIN" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="github.com/CurveMIN">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.4-5.25 5.69.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <button class="foot-icon" id="adminBtn" type="button" data-i18n-aria="admin.login" data-i18n-title="admin.login">
+          <svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= Modals ================= -->
+<div class="modal" id="photoModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="photo-box" role="dialog" aria-modal="true">
+    <img src="images/profile.jpg" alt="Profile photo">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+  </div>
+</div>
+
+<div class="modal" id="adminModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <h2 id="adminTitle">
+      <svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span data-i18n="admin.modalTitle"></span>
+    </h2>
+    <p data-i18n="admin.modalBody1"></p>
+    <p data-i18n="admin.modalBody2"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-close data-i18n="ui.cancel"></button>
+      <button class="btn btn-primary" type="button" id="adminEnter" data-i18n="admin.enter"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+
+const ICON = {
+  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>'),
+  arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  back: svg('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  shield: svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
+  cert: svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h5"/><path d="M15 17v4l2-1 2 1v-4"/>'),
+  award: svg('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
+  lock: svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  eye: svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  pen: svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>'),
+  trash: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+  image: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/>'),
+  link: svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  ul: svg('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/>'),
+  ol: svg('<path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M4 14h2.5L4 17.5h2.5"/>'),
+  alignL: svg('<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>'),
+  alignC: svg('<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>'),
+  alignR: svg('<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>'),
+  hr: svg('<path d="M3 12h18"/><path d="M6 7h12M6 17h12" opacity=".35"/>'),
+  quote: svg('<path d="M7 7h4v4H8c0 3 1 4 3 5M14 7h4v4h-3c0 3 1 4 3 5"/>'),
+  undo: svg('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'),
+  redo: svg('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>'),
+  clear: svg('<path d="M5 6h12M11 6l-3 13"/><path d="M14 14l6 6M20 14l-6 6"/>'),
+  upload: svg('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),
+  doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+  marker: svg('<path d="M9 17l-4 4h6l1-1"/><path d="M14 4l6 6-8 8-6-6z"/>'),
+  target: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+  book: svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
+  heart: svg('<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>'),
+  star: svg('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  spark: svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'),
+  github: '<svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.69 5.4-5.25 5.69.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>',
+  chevron: svg('<path d="M6 9l6 6 6-6"/>'),
+  compass: svg('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+};
+
+/* =========================================================
+   i18n — UI strings
+   ========================================================= */
+const UI = {
+  en: {
+    name: 'Sangmin Lim',
+    tagline: 'Medical AI · Clinical Data Science',
+    'nav.about': 'About', 'nav.research': 'Activities', 'nav.blog': 'Blog',
+    'crumb.home': 'Home',
+    'nav.home': 'Home', 'nav.background': 'Background',
+    'page.background': 'Background', 'page.backgroundDesc': 'Education, work experience, military service, certifications, skills, and awards.',
+    'home.read': 'Read my blog',
+    'goal.updated': 'Updated', 'goal.archive': 'View all past goals', 'goal.hide': 'Hide past goals',
+    'goal.present': 'Present', 'goal.current': 'In progress', 'home.attitude': 'How I live', 'home.strengths': 'Strengths',
+    'ui.viewPhoto': 'View larger photo', 'ui.cancel': 'Cancel',
+    'hero.eyebrow': "Hello, I'm", 'hero.name': 'Sangmin Lim', 'hero.research': 'View research',
+    'sec.about': 'About Me', 'sec.interests': 'Research Interests', 'sec.education': 'Education',
+    'sec.military': 'Military Service', 'sec.licenses': 'Licenses & Certifications',
+    'sec.researchExp': 'Research Experience', 'sec.projects': 'Project Experience', 'sec.startup': 'Startup Experience', 'sec.skills': 'Skills',
+    'sec.awards': 'Awards', 'sec.employment': 'Employment History', 'sec.thesis': 'Thesis',
+    'page.research': 'Activities', 'page.researchDesc': 'Research / Projects / Startup',
+    'blog.title': 'Blog', 'blog.desc': 'Notes on research, study, and everyday life.',
+    'blog.all': 'All', 'blog.search': 'Search posts', 'blog.empty': 'No posts yet.',
+    'blog.noResult': 'No posts match your filter.', 'blog.recent': 'Recent Posts',
+    'blog.categories': 'Categories', 'blog.tags': 'Tags', 'blog.back': 'Back to list',
+    'blog.notFound': 'This post does not exist or is private.', 'blog.updated': 'Updated',
+    'blog.prev': 'Previous', 'blog.next': 'Next', 'blog.filterTag': 'Tag', 'blog.filterCat': 'Category',
+    'blog.clear': 'Clear', 'blog.uncategorized': 'Uncategorized',
+    'vis.public': 'Public', 'vis.private': 'Private',
+    'vis.nowPublic': 'Post is now public', 'vis.nowPrivate': 'Post is now private',
+    'admin.login': 'Admin', 'admin.write': 'Write', 'admin.edit': 'Edit', 'admin.delete': 'Delete',
+    'admin.logout': 'Exit admin',
+    'admin.banner': 'Preview admin mode — posts and photos are saved only in this browser.',
+    'admin.modalTitle': 'Admin (preview)',
+    'admin.modalBody1': 'The server (backend) is not connected yet, so this is a preview. Admin mode lets you try writing, editing, and switching posts between public and private.',
+    'admin.modalBody2': 'Posts and photos are stored only in this browser. Once the backend is connected, this becomes an email/password login that only you can use.',
+    'admin.enter': 'Enter admin preview', 'admin.entered': 'Admin preview on', 'admin.exited': 'Admin preview off',
+    'admin.deleteConfirm': 'Delete this post? This cannot be undone.', 'admin.deleted': 'Post deleted',
+    'ed.new': 'New post', 'ed.editing': 'Edit post',
+    'ed.titlePh': 'Title', 'ed.bodyPh': 'Write your story… Drag, drop, or paste photos anywhere.',
+    'ed.catPh': 'Category (e.g. Research)', 'ed.tagsPh': 'Add a tag and press Enter',
+    'ed.publish': 'Publish', 'ed.update': 'Save changes', 'ed.draft': 'Save draft', 'ed.cancel': 'Cancel',
+    'ed.import': 'Import file', 'ed.photo': 'Photo',
+    'ed.body': 'Body', 'ed.h2': 'Heading', 'ed.h3': 'Subheading', 'ed.quoteBlock': 'Quote',
+    'ed.small': 'Small', 'ed.normal': 'Normal', 'ed.large': 'Large', 'ed.xlarge': 'X-Large',
+    'ed.bold': 'Bold', 'ed.italic': 'Italic', 'ed.underline': 'Underline', 'ed.strike': 'Strikethrough',
+    'ed.color': 'Text color', 'ed.highlight': 'Highlight', 'ed.left': 'Align left', 'ed.center': 'Align center',
+    'ed.right': 'Align right', 'ed.ul': 'Bulleted list', 'ed.ol': 'Numbered list', 'ed.quote': 'Quote',
+    'ed.hr': 'Divider', 'ed.link': 'Link', 'ed.undo': 'Undo', 'ed.redo': 'Redo', 'ed.clear': 'Clear formatting',
+    'ed.linkPrompt': 'Link URL (https://…)', 'ed.needTitle': 'Please enter a title.',
+    'ed.published': 'Published', 'ed.saved': 'Changes saved', 'ed.draftSaved': 'Draft saved',
+    'ed.autoSaved': 'Auto-saved', 'ed.restore': 'You have an unsaved draft from {time}. Restore it?',
+    'ed.leave': 'You have unsaved changes. Leave anyway?', 'ed.imported': 'File imported',
+    'ed.importFail': 'Could not read this file.', 'ed.storageFull': 'Draft too large to auto-save (photos). Publish to keep it.',
+    'ed.imgS': 'S', 'ed.imgM': 'M', 'ed.imgL': 'L', 'ed.imgDel': 'Delete', 'ed.uploading': 'Adding photos…',
+  },
+  ko: {
+    name: '임상민',
+    tagline: '의료 AI · 임상 데이터 사이언스',
+    'nav.about': '소개', 'nav.research': '활동', 'nav.blog': '블로그',
+    'crumb.home': '홈',
+    'nav.home': '홈', 'nav.background': '이력',
+    'page.background': '이력', 'page.backgroundDesc': '학력, 경력, 병역, 자격증, 기술, 수상.',
+    'home.read': '블로그 보기',
+    'goal.updated': '업데이트', 'goal.archive': '전기간 목표 살펴보기', 'goal.hide': '목표 기록 접기',
+    'goal.present': '현재', 'goal.current': '진행 중', 'home.attitude': '삶을 대하는 태도', 'home.strengths': '나의 장점',
+    'ui.viewPhoto': '사진 크게 보기', 'ui.cancel': '취소',
+    'hero.eyebrow': '안녕하세요,', 'hero.name': '임상민입니다', 'hero.research': '연구 보기',
+    'sec.about': '소개', 'sec.interests': '연구 관심 분야', 'sec.education': '학력',
+    'sec.military': '병역', 'sec.licenses': '자격증',
+    'sec.researchExp': '연구 경험', 'sec.projects': '프로젝트 경험', 'sec.startup': '창업 경험', 'sec.skills': '기술',
+    'sec.awards': '수상', 'sec.employment': '경력 사항', 'sec.thesis': '학위 논문',
+    'page.research': '활동', 'page.researchDesc': '연구 / 프로젝트 / 창업',
+    'blog.title': '블로그', 'blog.desc': '연구, 공부, 그리고 일상에 대한 기록.',
+    'blog.all': '전체', 'blog.search': '글 검색', 'blog.empty': '아직 글이 없습니다.',
+    'blog.noResult': '조건에 맞는 글이 없습니다.', 'blog.recent': '최근 글',
+    'blog.categories': '카테고리', 'blog.tags': '태그', 'blog.back': '목록으로',
+    'blog.notFound': '글이 없거나 비공개 글입니다.', 'blog.updated': '수정',
+    'blog.prev': '이전 글', 'blog.next': '다음 글', 'blog.filterTag': '태그', 'blog.filterCat': '카테고리',
+    'blog.clear': '해제', 'blog.uncategorized': '미분류',
+    'vis.public': '공개', 'vis.private': '비공개',
+    'vis.nowPublic': '글이 공개로 바뀌었습니다', 'vis.nowPrivate': '글이 비공개로 바뀌었습니다',
+    'admin.login': '관리자', 'admin.write': '글쓰기', 'admin.edit': '수정', 'admin.delete': '삭제',
+    'admin.logout': '관리자 모드 끄기',
+    'admin.banner': '관리자 미리보기 모드 — 글과 사진은 이 브라우저에만 저장됩니다.',
+    'admin.modalTitle': '관리자 (미리보기)',
+    'admin.modalBody1': '아직 서버(백엔드)가 연결되지 않은 미리보기 버전입니다. 관리자 모드에서 글쓰기, 수정, 공개/비공개 전환을 시험해 볼 수 있습니다.',
+    'admin.modalBody2': '작성한 글과 사진은 이 브라우저에만 저장됩니다. 백엔드를 연결하면 이 창은 본인만 쓸 수 있는 이메일/비밀번호 로그인으로 바뀝니다.',
+    'admin.enter': '관리자 미리보기 시작', 'admin.entered': '관리자 미리보기를 켰습니다', 'admin.exited': '관리자 미리보기를 껐습니다',
+    'admin.deleteConfirm': '이 글을 삭제할까요? 되돌릴 수 없습니다.', 'admin.deleted': '글을 삭제했습니다',
+    'ed.new': '새 글 쓰기', 'ed.editing': '글 수정',
+    'ed.titlePh': '제목', 'ed.bodyPh': '본문을 입력하세요. 사진은 끌어다 놓거나 붙여넣을 수 있습니다.',
+    'ed.catPh': '카테고리 (예: 연구)', 'ed.tagsPh': '태그 입력 후 Enter',
+    'ed.publish': '발행', 'ed.update': '수정 완료', 'ed.draft': '임시저장', 'ed.cancel': '취소',
+    'ed.import': '파일 불러오기', 'ed.photo': '사진',
+    'ed.body': '본문', 'ed.h2': '제목', 'ed.h3': '소제목', 'ed.quoteBlock': '인용구',
+    'ed.small': '작게', 'ed.normal': '보통', 'ed.large': '크게', 'ed.xlarge': '아주 크게',
+    'ed.bold': '굵게', 'ed.italic': '기울임', 'ed.underline': '밑줄', 'ed.strike': '취소선',
+    'ed.color': '글자색', 'ed.highlight': '배경색', 'ed.left': '왼쪽 정렬', 'ed.center': '가운데 정렬',
+    'ed.right': '오른쪽 정렬', 'ed.ul': '글머리 기호', 'ed.ol': '번호 목록', 'ed.quote': '인용구',
+    'ed.hr': '구분선', 'ed.link': '링크', 'ed.undo': '실행 취소', 'ed.redo': '다시 실행', 'ed.clear': '서식 지우기',
+    'ed.linkPrompt': '링크 주소 (https://…)', 'ed.needTitle': '제목을 입력하세요.',
+    'ed.published': '발행했습니다', 'ed.saved': '수정 내용을 저장했습니다', 'ed.draftSaved': '임시저장했습니다',
+    'ed.autoSaved': '자동 저장됨', 'ed.restore': '{time}에 임시저장한 글이 있습니다. 불러올까요?',
+    'ed.leave': '저장하지 않은 내용이 있습니다. 나갈까요?', 'ed.imported': '파일을 불러왔습니다',
+    'ed.importFail': '파일을 읽을 수 없습니다.', 'ed.storageFull': '사진이 많아 자동 임시저장을 할 수 없습니다. 발행하면 저장됩니다.',
+    'ed.imgS': '작게', 'ed.imgM': '중간', 'ed.imgL': '크게', 'ed.imgDel': '삭제', 'ed.uploading': '사진을 넣는 중…',
+  },
+};
+
+const LANG_KEY = 'curvemin.lang';
+let lang = localStorage.getItem(LANG_KEY) || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en');
+const t = (k, vars) => {
+  let s = UI[lang][k] ?? UI.en[k] ?? k;
+  if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace(`{${a}}`, b);
+  return s;
+};
+const L = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] ?? v.en) : v;
+
+/* =========================================================
+   Profile content (EN / KO) — source: homepage_contents.docx
+   ========================================================= */
+const P = {
+  email: 'pierre9521@gmail.com',
+  github: 'https://github.com/CurveMIN',
+  role: {
+    en: ['Undergraduate Researcher · Biomedical Software Engineering', 'The Catholic University of Korea'],
+    ko: ['학부연구생 · 바이오메디컬소프트웨어공학', '가톨릭대학교'],
+  },
+  bio: {
+    en: 'Undergraduate researcher in Biomedical Software Engineering with hands-on experience in national claims data analysis (HIRA) and clinical prediction modeling. Skilled in R and Python for large-scale health data processing, with a research focus on clinical decision support systems (CDSS) and digital healthcare innovation. Aiming to continue research in medical AI and clinical decision support through a hospital-affiliated graduate program.',
+    ko: '바이오메디컬소프트웨어공학을 전공하는 학부연구생으로, 건강보험심사평가원(HIRA) 전국 청구 데이터 분석과 임상 예측 모델링 경험을 갖추고 있습니다. R과 Python으로 대규모 보건의료 데이터를 다루며, 임상의사결정지원시스템(CDSS)과 디지털 헬스케어 혁신을 주요 연구 주제로 삼고 있습니다. 병원 연계 대학원 과정에서 의료 AI와 임상의사결정지원 연구를 이어가는 것을 목표로 합니다.',
+  },
+  interests: [
+    { en: 'Clinical Data Science & Predictive Modeling', ko: '임상 데이터 사이언스 · 예측 모델링' },
+    { en: 'Digital Health Care & Healthcare Services', ko: '디지털 헬스케어 · 헬스케어 서비스' },
+    { en: 'Medical AI', ko: '의료 AI' },
+  ],
+  education: [
+    {
+      title: { en: 'The Catholic University of Korea', ko: '가톨릭대학교' },
+      period: '2021.03 – 2027.02',
+      org: { en: 'College of Biomedical Sciences and Bioengineering · Bucheon, Republic of Korea', ko: '바이오메디컬공학대학 · 대한민국 부천' },
+      sub: [
+        {
+          title: { en: 'Major in Biomedical Chemistry Engineering', ko: '바이오메디컬화학공학 전공' },
+          period: '2021.03 – 2027.02',
+          notes: [{ en: "Development of a Nanorod-Based Fluorescence Sensor for mRNA Detection Related to Alzheimer's Disease", ko: '알츠하이머병 관련 mRNA 검출을 위한 나노로드 기반 형광 센서 개발' }],
+        },
+        {
+          title: { en: 'Double Major in Biomedical Software Engineering', ko: '바이오메디컬소프트웨어공학 복수전공' },
+          period: '2025.09 – 2027.02',
+          notes: [
+            { en: 'Vital-only Septic Shock Prediction', ko: '활력징후 기반 패혈성 쇼크 예측 (Vital-only Septic Shock Prediction)' },
+            { en: 'Precision & Provenance Health Informatics Lab, Undergraduate Research Assistant (2025.12 – 2026.09)', ko: 'Precision & Provenance Health Informatics Lab 학부연구생 (2025.12 – 2026.09)' },
+          ],
+        },
+      ],
+    },
+    {
+      title: { en: 'Jangseong High School', ko: '장성고등학교' },
+      period: '2018.03 – 2021.02',
+      org: { en: 'Jangseong, Republic of Korea', ko: '대한민국 장성' },
+    },
+  ],
+  military: {
+    title: { en: 'The Republic of Korea Marine Corps', ko: '대한민국 해병대' },
+    period: '2022.04 – 2023.10',
+    place: { en: 'Yeonpyeong Island, Republic of Korea', ko: '대한민국 연평도' },
+    detail: { en: 'Yeonpyeong Unit · K9 Self-Propelled Howitzer (155mm)', ko: '연평부대 · K9 자주포 (155mm)' },
+  },
+  licenses: [
+    { title: 'OPIc — IH (Intermediate High)', org: { en: 'Oral Proficiency Interview – computer · Republic of Korea', ko: '컴퓨터 기반 외국어 말하기 평가 · 대한민국' }, period: '2026.07' },
+    { title: { en: 'ADsP — Advanced Data Analytics Semi-Professional', ko: 'ADsP — 데이터분석 준전문가' }, org: { en: 'Korea Data Agency · Republic of Korea', ko: '한국데이터산업진흥원 · 대한민국' }, period: '2026.03' },
+  ],
+  lab: {
+    title: 'Precision & Provenance Health Informatics Lab',
+    role: { en: 'Undergraduate Research Assistant', ko: '학부연구생' },
+    period: '2025.12 – 2026.09',
+    projects: [
+      {
+        title: 'Nationwide Epidemiology and Economic Burden of SJS/TEN in Korea: A 15-Year Claims-Based Analysis',
+        period: '2026.02 – 2026.11',
+        bullets: [
+          { en: 'Conducted demographic and clinical characteristics analysis of Stevens–Johnson Syndrome and Toxic Epidermal Necrolysis (SJS/TEN) patients using HIRA (Health Insurance Review & Assessment Service) national claims data spanning 15 years', ko: '15년간의 건강보험심사평가원(HIRA) 전국 청구 데이터를 활용해 스티븐스-존슨 증후군 및 독성표피괴사용해(SJS/TEN) 환자의 인구학적·임상적 특성 분석' },
+          { en: 'Defined patient cohort and performed descriptive statistics; assessed baseline comorbidity burden using the Charlson Comorbidity Index (CCI)', ko: '환자 코호트를 정의하고 기술통계를 수행했으며, 찰슨 동반질환 지수(CCI)로 기저 동반질환 부담 평가' },
+          { en: 'Utilized R (data.table, tidyverse, ggplot2, comorbidity) for data processing, statistical analysis, and visualization', ko: 'R(data.table, tidyverse, ggplot2, comorbidity)을 활용한 데이터 처리, 통계 분석, 시각화' },
+        ],
+      },
+    ],
+    thesis: 'Real-World Evidence for Defining Standard of Care in SJS and TEN Using HIRA Data',
+  },
+  projects: [
+    {
+      title: 'Vital-only Septic Shock Prediction',
+      period: '2026.03 – 2026.07',
+      award: { en: 'Best Project Award', ko: '최우수 프로젝트상', desc: { en: 'Vital-only Septic Shock Prediction, Industry–Academic Medical AI Design', ko: '활력징후 기반 패혈성 쇼크 예측 · 산학 의료 AI 설계' } },
+      bullets: [
+        { en: 'Preprocessed septic shock onset labels from MIMIC-IV ICU data by implementing Sepsis-3 criteria in SQL, adapting open-source queries from the MIT-LCP MIMIC-Code repository', ko: 'MIT-LCP MIMIC-Code 저장소의 오픈소스 쿼리를 응용해 SQL로 Sepsis-3 기준을 구현하고, MIMIC-IV ICU 데이터에서 패혈성 쇼크 발생 라벨 전처리' },
+        { en: 'Engineered rolling-window features (summary, trend, and duration statistics) from five vital signs for time-series-based prediction', ko: '5가지 활력징후에서 롤링 윈도우 특징(요약·추세·지속시간 통계)을 생성해 시계열 기반 예측에 활용' },
+        { en: 'Trained and evaluated XGBoost models to predict SOFA-component lab values from the engineered features', ko: '생성한 특징으로 SOFA 구성 검사값을 예측하는 XGBoost 모델 학습 및 평가' },
+        { en: 'Conducted an ablation study comparing three pipeline architectures (full pipeline, without SOFA classification, without lab prediction), identifying error propagation across the serial pipeline structure as a key performance-limiting factor', ko: '세 가지 파이프라인 구조(전체 파이프라인, SOFA 분류 제외, 검사값 예측 제외)를 비교하는 Ablation 연구를 수행해, 직렬 파이프라인 구조의 오류 전파가 핵심 성능 제한 요인임을 규명' },
+      ],
+    },
+    {
+      title: "Development of a Nanorod-Based Fluorescence Sensor for mRNA Detection Related to Alzheimer's Disease",
+      period: '2025.08 – 2025.12',
+      award: { en: 'Merit Award', ko: '우수상', desc: { en: 'Development of a Nanorod-Based Fluorescence Sensor for mRNA Detection', ko: 'mRNA 검출을 위한 나노로드 기반 형광 센서 개발' } },
+      bullets: [
+        { en: "Fabricated nanorods via electrochemical deposition and optimized deposition conditions for a fluorescence-based mRNA detection sensor targeting Alzheimer's disease biomarkers", ko: '전기화학 증착으로 나노로드를 제작하고, 알츠하이머병 바이오마커를 표적으로 하는 형광 기반 mRNA 검출 센서의 증착 조건 최적화' },
+        { en: 'Presented as poster at 2025 BMCE with ER (Nov. 2025)', ko: '2025 BMCE with ER 포스터 발표 (2025.11)' },
+      ],
+    },
+  ],
+  // Startup experience — { title, org, period, bullets, award?, links? }
+  // RULE: any activity (lab project, project, startup) with an `award` shows up in the Awards list
+  // automatically. award = { en, ko, desc?: { en, ko }, year? } — desc defaults to the activity
+  // title, year to the last year in the activity period.
+  startups: [
+    {
+      title: { en: 'SoomGil — AI-based low-pollen walking route guide', ko: '숨길(SoomGil) — AI 기반 꽃가루 저노출 보행 경로 안내' },
+      org: { en: 'Team OliveBio', ko: 'OliveBio 팀' },
+      period: '2026.11',
+      award: { en: 'Merit Award, 1st BioHealth X AI Convergence Competition', ko: '제1회 바이오헬스 X AI융합 경진대회 우수상' },
+      bullets: [
+        { en: 'A walking-route service that finds paths with less pollen exposure, instead of relying on one risk index per district', ko: '행정구역 단위 위험지수 대신, 길 단위로 꽃가루를 덜 마시는 경로를 찾아 주는 보행 안내 서비스' },
+        { en: 'AI daily pollen forecast → 20 m pollen-risk map from species-level dispersion → routing that weighs walking time against exposure', ko: 'AI 일별 꽃가루 예보 → 수종별 확산 계산으로 20 m 단위 위험 지도 → 보행 시간과 노출을 함께 고려한 경로 탐색' },
+        { en: 'Built only on public data (weather, street trees, buildings and terrain, pedestrian network), so it extends easily to other cities', ko: '기상·가로수·건물·지형·보행 도로망 등 공개 데이터만 사용해 다른 도시로 확장 가능' },
+        { en: 'Cut pollen exposure by about 7% for about 1.2 extra minutes of walking (Seoul metro area, April, median)', ko: '평균 약 1.2분 더 걸어 꽃가루 노출 약 7% 감소 (수도권, 4월 기준 중앙값)' },
+      ],
+      links: [
+        { label: { en: 'OliveBio team website', ko: 'OliveBio 팀 홈페이지' }, url: 'https://aiclaude1004-arch.github.io/olivebio/' },
+      ],
+    },
+  ],
+  skills: [
+    { group: { en: 'Programming Language', ko: '프로그래밍 언어' }, items: ['Python (pandas, NumPy, scikit-learn, TensorFlow)', 'R (data.table, tidyverse, ggplot2)', 'SQL (PostgreSQL)'] },
+    { group: { en: 'Development Tools', ko: '개발 도구' }, items: ['Git / GitHub', 'uv', 'Linux'] },
+    { group: { en: 'AI Tools', ko: 'AI 도구' }, items: ['Claude / Claude Code', 'ChatGPT'] },
+  ],
+  // Only awards that do not belong to an activity above ({ title, desc, year }).
+  // Activity awards are added automatically — see allAwards().
+  awards: [],
+  employment: [
+    { title: { en: 'Office Assistant (Work-Study)', ko: '사무 보조 (근로장학생)' }, org: { en: 'Catholic College, The Catholic University of Korea · Republic of Korea', ko: '가톨릭대학교 Catholic College · 대한민국' }, period: '2024.03 – 2026.08' },
+    { title: { en: 'Teaching Assistant (Part-Time)', ko: '조교 (아르바이트)' }, org: { en: 'One-Top Math Academy · Incheon, Republic of Korea', ko: '원탑수학학원 · 대한민국 인천' }, period: '2024.12 – 2025.03' },
+  ],
+};
+
+/* =========================================================
+   Home — self-introduction content
+   Text wrapped in [ ... ] is a placeholder: replace it with your own words.
+   ========================================================= */
+const HOME = {
+  status: { en: 'Graduating Feb. 2027', ko: '2027년 2월 졸업 예정' },
+  lead: {
+    en: '[One or two sentences that tell visitors who you are, in your own words]',
+    ko: '[방문자가 나를 바로 알 수 있는 한두 문장 소개]',
+  },
+  keywords: [
+    { en: 'Healthcare', ko: 'Healthcare' },
+    { en: 'uHealth', ko: 'uHealth' },
+    { en: 'Wearable Device', ko: 'Wearable Device' },
+  ],
+  // Current goal = the newest entry. Add a new line on top whenever the goal changes;
+  // older entries stay as the archive ("전기간 목표 살펴보기").
+  goals: [
+    { date: '2026-12-02', keyword: { en: 'preparing for graduation', ko: '졸업 준비' } },
+  ],
+  attitude: {
+    quote: { en: 'Whatever the task, I give my best in every moment.', ko: '대상이 무엇이든간에, 매순간 최선을 다한다.' },
+    desc: { en: 'Because this attitude must be the foundation of a mindset that seeks out new challenges.', ko: '새로운 것을 도전하고자 하는 마인드에 다음과 같은 태도가 기초가 되어야 하기 때문이다.' },
+  },
+  strengths: [
+    { title: { en: 'Fast Learner', ko: '흡수력' }, desc: { en: 'I enjoy theory-based learning and actively make use of the resources around me.', ko: '이론 기반 학습을 좋아하고, 적극적으로 주변 환경을 사용합니다.' } },
+    { title: { en: 'Creativity', ko: '창의성' }, desc: { en: 'I love constantly coming up with ideas that put what I have learned into real-world practice.', ko: '습득한 지식을 바탕으로 실전에 적용할 수 있는 아이디어를 계속 생각하는 것을 좋아합니다.' } },
+    { title: { en: 'Stamina', ko: '체력' }, desc: { en: 'It works as a strength in every situation.', ko: '모든 상황에서 장점으로 작용합니다.' } },
+  ],
+};
+
+/* =========================================================
+   Data layer
+   ---------------------------------------------------------
+   Store / Auth are the only parts that touch storage.
+   Preview build: IndexedDB in this browser.
+   TODO(backend): swap these two objects for the real
+   backend (owner-only login, server-side private posts).
+   ========================================================= */
+const DB = (() => {
+  let dbp = null, useMemory = !('indexedDB' in window);
+  const memory = new Map();
+  const open = () => dbp ||= new Promise((res, rej) => {
+    const r = indexedDB.open('curvemin-blog', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('posts', { keyPath: 'id' });
+    r.onsuccess = () => { const d = r.result; d.onversionchange = () => d.close(); res(d); };
+    r.onerror = () => rej(r.error);
+    setTimeout(() => rej(new Error("IndexedDB open timed out")), 3000);
+  });
+  const tx = async (mode, fn) => {
+    const d = await open();
+    return new Promise((res, rej) => {
+      const t = d.transaction('posts', mode);
+      const req = fn(t.objectStore('posts'));
+      t.oncomplete = () => res(req && req.result);
+      t.onerror = () => rej(t.error);
+    });
+  };
+  const safe = (fn, mem) => async (...a) => {
+    if (!useMemory) { try { return await fn(...a); } catch (e) { console.warn('IndexedDB unavailable, using memory', e); useMemory = true; } }
+    return mem(...a);
+  };
+  return {
+    all: safe(() => tx('readonly', s => s.getAll()), () => [...memory.values()]),
+    get: safe(id => tx('readonly', s => s.get(id)), id => memory.get(id)),
+    put: safe(p => tx('readwrite', s => s.put(p)), p => { memory.set(p.id, p); }),
+    del: safe(id => tx('readwrite', s => s.delete(id)), id => { memory.delete(id); }),
+  };
+})();
+
+const Store = {
+  async list() { return (await DB.all() || []).sort((a, b) => b.createdAt - a.createdAt); },
+  get: id => DB.get(id),
+  async save(p) { p.updatedAt = Date.now(); await DB.put(p); return p; },
+  remove: id => DB.del(id),
+  uploadImage: file => compressImage(file),
+};
+
+const Auth = {
+  isAdmin: () => localStorage.getItem('curvemin.admin') === '1',
+  login() { localStorage.setItem('curvemin.admin', '1'); },
+  logout() { localStorage.removeItem('curvemin.admin'); },
+};
+
+function readAsDataURL(file) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+}
+async function compressImage(file, max = 1600, quality = 0.85) {
+  if (file.type === 'image/gif' || file.type === 'image/svg+xml') return readAsDataURL(file);
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', quality);
+  } catch { return readAsDataURL(file); }
+}
+
+/* =========================================================
+   HTML sanitizer (posts are rendered as HTML)
+   ========================================================= */
+const ALLOWED_TAGS = new Set(['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'UL', 'OL', 'LI', 'A', 'IMG', 'FIGURE', 'FIGCAPTION', 'HR', 'SPAN', 'FONT', 'DIV', 'PRE', 'CODE', 'MARK', 'SUB', 'SUP']);
+const DROP_TAGS = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'TEMPLATE', 'SVG', 'MATH', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'NOSCRIPT', 'TITLE', 'HEAD']);
+const STYLE_OK = new Set(['color', 'background-color', 'text-align', 'font-size', 'font-weight', 'font-style', 'text-decoration', 'text-decoration-line']);
+const CLASS_OK = /^(post-img|size-[sml])$/;
+const urlOk = (u, img) => {
+  u = (u || '').trim();
+  if (img && /^data:image\/(png|jpe?g|gif|webp);base64,/i.test(u)) return true;
+  if (/^https?:/i.test(u)) return true;
+  if (/^mailto:/i.test(u)) return !img;
+  return !/^[a-z][a-z0-9+.-]*:/i.test(u); // relative path
+};
+function sanitize(html) {
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
+  const root = doc.body.firstChild;
+  if (!root) return '';
+  const walk = node => {
+    for (const el of [...node.children]) {
+      const tag = el.tagName;
+      if (DROP_TAGS.has(tag)) { el.remove(); continue; }
+      walk(el);
+      if (!ALLOWED_TAGS.has(tag)) {
+        if (tag === 'H1') { const h = doc.createElement('h2'); h.append(...el.childNodes); el.replaceWith(h); continue; }
+        el.replaceWith(...el.childNodes); continue;
+      }
+      for (const a of [...el.attributes]) {
+        const n = a.name.toLowerCase(), v = a.value;
+        let keep = false;
+        if (n === 'href' && tag === 'A') keep = urlOk(v, false);
+        else if (n === 'src' && tag === 'IMG') keep = urlOk(v, true);
+        else if (n === 'alt' || n === 'title') keep = true;
+        else if (n === 'color' && tag === 'FONT') keep = /^#?\w+$/.test(v);
+        else if (n === 'size' && tag === 'FONT') keep = /^[1-7]$/.test(v);
+        else if (n === 'class') {
+          const cls = v.split(/\s+/).filter(c => CLASS_OK.test(c));
+          if (cls.length) { el.setAttribute('class', cls.join(' ')); keep = true; }
+        } else if (n === 'style') {
+          const out = [];
+          for (const decl of v.split(';')) {
+            const i = decl.indexOf(':'); if (i < 0) continue;
+            const p = decl.slice(0, i).trim().toLowerCase(), val = decl.slice(i + 1).trim();
+            if (STYLE_OK.has(p) && !/url\(|expression|javascript:/i.test(val)) out.push(`${p}: ${val}`);
+          }
+          if (out.length) { el.setAttribute('style', out.join('; ')); keep = true; }
+        }
+        if (!keep) el.removeAttribute(a.name);
+      }
+      if (tag === 'A') { el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer'); }
+    }
+  };
+  walk(root);
+  return root.innerHTML;
+}
+const textOf = html => {
+  const d = document.createElement('div');
+  d.innerHTML = sanitize(html || '').replace(/<\/(p|h[1-6]|li|blockquote|div|figure|pre)>|<br\s*\/?>/gi, '$& ');
+  return (d.textContent || '').replace(/\s+/g, ' ').trim();
+};
+// wrap loose text / inline nodes at the top level into <p>
+function normalizeBlocks(html) {
+  const d = document.createElement('div'); d.innerHTML = html;
+  const BLOCK = /^(P|H2|H3|H4|BLOCKQUOTE|UL|OL|FIGURE|HR|PRE|DIV)$/;
+  let p = null;
+  for (const n of [...d.childNodes]) {
+    if (n.nodeType === 1 && BLOCK.test(n.tagName)) { p = null; continue; }
+    if (!p && ((n.nodeType === 3 && !n.textContent.trim()) || (n.nodeType === 1 && n.tagName === 'BR'))) { n.remove(); continue; }
+    if (!p) { p = document.createElement('p'); n.before(p); }
+    p.append(n);
+  }
+  return d.innerHTML;
+}
+const firstImg = html => { const m = /<img[^>]+src="([^"]+)"/i.exec(html || ''); return m ? m[1] : ''; };
+
+/* =========================================================
+   Mini Markdown (for "Import file")
+   ========================================================= */
+function parseFrontMatter(src) {
+  const meta = {};
+  src = src.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  const m = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(src);
+  if (!m) return { meta, body: src };
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(':'); if (i < 0) continue;
+    const k = line.slice(0, i).trim().toLowerCase(); let v = line.slice(i + 1).trim();
+    if (k === 'tags') v = v.replace(/^\[|\]$/g, '').split(',').map(s => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+    else v = v.replace(/^["']|["']$/g, '');
+    meta[k] = v;
+  }
+  return { meta, body: src.slice(m[0].length) };
+}
+function md2html(md) {
+  const inline = s => esc(s)
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1">')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+    .replace(/~~([^~]+)~~/g, '<s>$1</s>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+  const out = []; let para = [], list = null, quote = [], code = null;
+  const flush = () => {
+    if (para.length) { out.push(`<p>${para.map(inline).join('<br>')}</p>`); para = []; }
+    if (list) { out.push(`<${list.type}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.type}>`); list = null; }
+    if (quote.length) { out.push(`<blockquote>${quote.map(inline).join('<br>')}</blockquote>`); quote = []; }
+  };
+  for (const line of md.split('\n')) {
+    if (code !== null) {
+      if (/^```/.test(line)) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = null; } else code.push(line);
+      continue;
+    }
+    let m;
+    if (/^```/.test(line)) { flush(); code = []; }
+    else if (!line.trim()) flush();
+    else if ((m = /^(#{1,4})\s+(.*)$/.exec(line))) { flush(); const lv = m[1].length <= 2 ? 2 : 3; out.push(`<h${lv}>${inline(m[2])}</h${lv}>`); }
+    else if (/^(-{3,}|\*{3,})\s*$/.test(line)) { flush(); out.push('<hr>'); }
+    else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line))) { flush(); out.push(`<figure class="post-img size-l"><img src="${esc(m[2])}" alt="${esc(m[1])}"></figure>`); }
+    else if ((m = /^>\s?(.*)$/.exec(line))) { if (para.length || list) flush(); quote.push(m[1]); }
+    else if ((m = /^\s*([-*+]|\d+\.)\s+(.*)$/.exec(line))) {
+      const type = /\d/.test(m[1]) ? 'ol' : 'ul';
+      if (para.length || quote.length || (list && list.type !== type)) flush();
+      (list ||= { type, items: [] }).items.push(m[2]);
+    }
+    else { if (list || quote.length) flush(); para.push(line); }
+  }
+  if (code !== null) out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+  flush();
+  return out.join('\n');
+}
+
+/* =========================================================
+   UI chrome
+   ========================================================= */
+const view = $('#view'), aside = $('#aside'), layout = $('#layout');
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function applyStatic() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $$('[data-i18n-title]').forEach(el => el.setAttribute('title', t(el.dataset.i18nTitle)));
+  $$('.lang-toggle button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  const admin = Auth.isAdmin();
+  document.body.classList.toggle('is-admin', admin);
+  $('#writeBtn').hidden = !admin;
+  $('#adminBtn').classList.toggle('is-admin', admin);
+}
+function openModal(id) { const m = $('#' + id); m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); }
+function closeModals() { $$('.modal.open').forEach(m => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }); }
+const locale = () => (lang === 'ko' ? 'ko-KR' : 'en-US');
+const fmtDate = ts => new Intl.DateTimeFormat(locale(), { year: 'numeric', month: lang === 'ko' ? 'long' : 'short', day: 'numeric' }).format(new Date(ts));
+const fmtTime = ts => new Intl.DateTimeFormat(locale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
+
+const visToggle = (vis, attrs = '') => `
+  <button type="button" class="vis-toggle ${vis === 'private' ? 'is-private' : ''}" role="switch" aria-checked="${vis === 'public'}" ${attrs}>
+    <span class="vis-track"><span class="vis-knob"></span></span>
+    <span class="vis-label">${vis === 'private' ? ICON.lock + t('vis.private') : ICON.eye + t('vis.public')}</span>
+  </button>`;
+
+const blockTitle = key => `<h2 class="block-title"><span class="dot"></span>${esc(t(key))}</h2>`;
+
+/* =========================================================
+   Pages: About / Research / Career
+   ========================================================= */
+// "[ ... ]" text = placeholder to be replaced with real content
+const isPh = s => /^\[.*\]$/.test(s);
+const txt = v => { const s = L(v); return isPh(s) ? `<span class="ph">${esc(s)}</span>` : esc(s); };
+
+/* ---------- current goal + archive ---------- */
+let goalOpen = false;
+const sortedGoals = () => [...HOME.goals].sort((a, b) => b.date.localeCompare(a.date));
+// Korean object particle: 을 after a final consonant, 를 otherwise
+function objParticle(word) {
+  const c = word.charCodeAt(word.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return '을(를)';
+  return (c - 0xAC00) % 28 ? '을' : '를';
+}
+function goalSentence(g) {
+  const kw = L(g.keyword);
+  const k = `<span class="goal-kw">${esc(kw)}</span>`;
+  return lang === 'ko'
+    ? `지금 ${k}${objParticle(kw)} 이루고자 최선을 다하고 있습니다.`
+    : `Right now, I'm fully dedicated to ${k}.`;
+}
+function renderGoal() {
+  const goals = sortedGoals();
+  const cur = goals[0];
+  if (!cur) return '';
+  return `
+    <div class="attitude goal">
+      <p class="goal-text">${goalSentence(cur)}</p>
+      <div class="goal-foot">
+        <span class="goal-date"><span class="pulse"></span>${esc(t('goal.updated'))} ${esc(cur.date)}</span>
+        <button type="button" class="goal-toggle" data-goal-toggle aria-controls="goalArchive" aria-expanded="${goalOpen}">
+          <span>${esc(t(goalOpen ? 'goal.hide' : 'goal.archive'))}</span>${ICON.chevron}
+        </button>
+      </div>
+    </div>
+    <div class="goal-archive" id="goalArchive" ${goalOpen ? '' : 'hidden'}>
+      <div class="timeline">
+        ${goals.map((g, i) => `
+          <article class="tl-item">
+            <div class="tl-head">
+              <h3 class="tl-title">${esc(L(g.keyword))}</h3>
+              <span class="period">${esc(g.date)} – ${esc(i === 0 ? t('goal.present') : goals[i - 1].date)}</span>
+            </div>
+            ${i === 0 ? `<div class="badges"><span class="badge"><span class="pulse"></span>${esc(t('goal.current'))}</span></div>` : ''}
+          </article>`).join('')}
+      </div>
+    </div>`;
+}
+
+function renderHome() {
+  const H = HOME;
+  return `
+    <section class="intro">
+      <div class="intro-text">
+        <h1>${esc(t('hero.eyebrow'))}<br><span class="hl">${esc(t('hero.name'))}</span></h1>
+        <p class="intro-lead">${txt(H.lead)}</p>
+        <ul class="chips keywords">${H.keywords.map(k => `<li class="chip">${txt(k)}</li>`).join('')}</ul>
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="#/blog">${esc(t('home.read'))} ${ICON.arrow}</a>
+          <a class="btn btn-ghost" href="mailto:${P.email}" title="${P.email}">${ICON.mail}Email</a>
+          <a class="btn btn-ghost" href="${P.github}" target="_blank" rel="noopener noreferrer" title="github.com/CurveMIN">${ICON.github}GitHub</a>
+        </div>
+      </div>
+      <div class="intro-photo">
+        <button type="button" class="photo-btn" data-photo aria-label="${esc(t('ui.viewPhoto'))}"><img src="images/profile.jpg" alt=""></button>
+        <div class="status-pill"><span class="pulse"></span>${txt(H.status)}</div>
+      </div>
+    </section>
+
+    <section class="block">
+      ${renderGoal()}
+    </section>
+
+    <section class="block">
+      ${blockTitle('home.attitude')}
+      <div class="attitude">
+        <blockquote>${txt(H.attitude.quote)}</blockquote>
+        <p>${txt(H.attitude.desc)}</p>
+      </div>
+    </section>
+
+    <section class="block">
+      ${blockTitle('home.strengths')}
+      <div class="strengths">
+        ${H.strengths.map((s, i) => `
+          <article class="strength">
+            <span class="strength-no">0${i + 1}</span>
+            <h3>${txt(s.title)}</h3>
+            <p>${txt(s.desc)}</p>
+          </article>`).join('')}
+      </div>
+    </section>`;
+}
+
+/* Awards = every activity award (lab projects, projects, startups) + P.awards, newest first */
+function allAwards() {
+  const lastYM = p => (String(p || '').match(/\d{4}(\.\d{2})?/g) || ['']).pop();
+  const acts = [...(P.lab.projects || []), ...P.projects, ...P.startups].filter(a => a.award);
+  const fromActs = acts.map(a => ({
+    title: { en: a.award.en, ko: a.award.ko },
+    desc: a.award.desc || a.title,
+    year: a.award.year || lastYM(a.period).slice(0, 4),
+    key: lastYM(a.period),
+  }));
+  const manual = P.awards.map(a => ({ ...a, key: String(a.year) }));
+  return [...fromActs, ...manual].sort((a, b) => b.key.localeCompare(a.key));
+}
+
+function renderBackground() {
+  const edu = P.education.map(e => `
+    <article class="tl-item">
+      <div class="tl-head"><h3 class="tl-title">${esc(L(e.title))}</h3><span class="period">${esc(e.period)}</span></div>
+      <p class="tl-org">${esc(L(e.org))}</p>
+      ${e.sub ? `<ul class="tl-sub">${e.sub.map(s => `
+        <li>
+          <div class="tl-head"><strong>${esc(L(s.title))}</strong><span class="period">${esc(s.period)}</span></div>
+          ${s.notes.map(n => `<p>${esc(L(n))}</p>`).join('')}
+        </li>`).join('')}</ul>` : ''}
+    </article>`).join('');
+  const m = P.military;
+  return `
+    <header class="page-head"><h1>${esc(t('page.background'))}</h1><p>${esc(t('page.backgroundDesc'))}</p></header>
+
+    <section class="block">
+      ${blockTitle('sec.education')}
+      <div class="timeline">${edu}</div>
+    </section>
+
+    <section class="block">
+      ${blockTitle('sec.employment')}
+      <div class="timeline">
+        ${P.employment.map(e => `
+          <article class="tl-item">
+            <div class="tl-head"><h3 class="tl-title">${esc(L(e.title))}</h3><span class="period">${e.period}</span></div>
+            <p class="tl-org">${esc(L(e.org))}</p>
+          </article>`).join('')}
+      </div>
+    </section>
+
+    <section class="block grid-2">
+      <div class="card">
+        <div class="card-head"><span class="card-icon">${ICON.shield}</span><h3>${esc(t('sec.military'))}</h3></div>
+        <ul class="simple-list">
+          <li><div><strong>${esc(L(m.title))}</strong><span class="muted">${esc(L(m.place))}</span><span class="muted">${esc(L(m.detail))}</span></div><span class="period">${m.period}</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-icon">${ICON.cert}</span><h3>${esc(t('sec.licenses'))}</h3></div>
+        <ul class="simple-list">
+          ${P.licenses.map(l => `<li><div><strong>${esc(L(l.title))}</strong><span class="muted">${esc(L(l.org))}</span></div><span class="period">${l.period}</span></li>`).join('')}
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      ${blockTitle('sec.skills')}
+      <div class="card">
+        ${P.skills.map(s => `
+          <div class="skill-group">
+            <h4>${esc(L(s.group))}</h4>
+            <ul class="chips">${s.items.map(i => `<li class="chip">${esc(i)}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <section class="block">
+      ${blockTitle('sec.awards')}
+      <ul class="award-list">
+        ${allAwards().map(a => `
+          <li><span class="card-icon">${ICON.award}</span>
+            <div><strong>${esc(L(a.title))} <span>· ${a.year}</span></strong><span>${esc(L(a.desc))}</span></div>
+          </li>`).join('')}
+      </ul>
+    </section>`;
+}
+
+function renderResearch() {
+  const lab = P.lab;
+  const bullets = arr => `<ul class="bullets">${arr.map(b => `<li>${esc(L(b))}</li>`).join('')}</ul>`;
+  return `
+    <header class="page-head"><h1>${esc(t('page.research'))}</h1><p>${esc(t('page.researchDesc'))}</p></header>
+
+    <section class="block">
+      ${blockTitle('sec.researchExp')}
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-head"><h3 class="tl-title">${esc(lab.title)}</h3><span class="period">${lab.period}</span></div>
+          <p class="tl-org">${esc(L(lab.role))}</p>
+          <ul class="tl-sub">
+            ${lab.projects.map(p => `
+              <li>
+                <div class="tl-head"><strong>${esc(p.title)}</strong><span class="period">${p.period}</span></div>
+                ${bullets(p.bullets)}
+              </li>`).join('')}
+            <li>
+              <div class="tl-head"><strong>${esc(t('sec.thesis'))}</strong></div>
+              <p>${esc(lab.thesis)}</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      ${blockTitle('sec.projects')}
+      <div class="timeline">
+        ${P.projects.map(p => `
+          <article class="tl-item">
+            <div class="tl-head"><h3 class="tl-title">${esc(p.title)}</h3><span class="period">${p.period}</span></div>
+            ${bullets(p.bullets)}
+            <div class="badges"><span class="badge">${ICON.award}${esc(L(p.award))}</span></div>
+          </article>`).join('')}
+      </div>
+    </section>
+
+    <section class="block">
+      ${blockTitle('sec.startup')}
+      ${P.startups.length ? `<div class="timeline">
+        ${P.startups.map(p => `
+          <article class="tl-item">
+            <div class="tl-head"><h3 class="tl-title">${esc(L(p.title))}</h3><span class="period">${p.period}</span></div>
+            ${p.org ? `<p class="tl-org">${esc(L(p.org))}</p>` : ''}
+            ${bullets(p.bullets || [])}
+            ${p.award || p.links ? `<div class="badges">
+              ${p.award ? `<span class="badge">${ICON.award}${esc(L(p.award))}</span>` : ''}
+              ${(p.links || []).map(l => `<a class="badge badge-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ICON.link}${esc(L(l.label))}</a>`).join('')}
+            </div>` : ''}
+          </article>`).join('')}
+      </div>` : '<div class="empty-slot" aria-hidden="true"></div>'}
+    </section>`;
+}
+
+/* =========================================================
+   Blog
+   ========================================================= */
+let POSTS = [];
+const PAGE_SIZE = 6;
+const blogState = { cat: null, tag: null, q: '', page: 1 };
+
+async function loadPosts() { POSTS = await Store.list(); }
+const visiblePosts = () => Auth.isAdmin() ? POSTS : POSTS.filter(p => p.visibility === 'public');
+const catName = p => p.category || t('blog.uncategorized');
+
+function filteredPosts() {
+  const q = blogState.q.trim().toLowerCase();
+  return visiblePosts().filter(p =>
+    (!blogState.cat || catName(p) === blogState.cat) &&
+    (!blogState.tag || (p.tags || []).includes(blogState.tag)) &&
+    (!q || (p.title + ' ' + textOf(p.content) + ' ' + (p.tags || []).join(' ')).toLowerCase().includes(q)));
+}
+
+function postCard(p) {
+  const admin = Auth.isAdmin();
+  const cover = firstImg(p.content);
+  const tags = (p.tags || []).slice(0, 4).map(tg => `<span class="tag" data-filter-tag="${esc(tg)}">#${esc(tg)}</span>`).join(' ');
+  return `
+    <article class="post-card ${p.visibility === 'private' ? 'is-private' : ''} ${admin ? 'has-admin' : ''}">
+      <a class="post-card-link" href="#/post/${encodeURIComponent(p.id)}">
+        <div>
+          <div class="meta-top">
+            <span class="cat-label">${esc(catName(p))}</span>
+            ${p.visibility === 'private' ? `<span class="lock-badge">${ICON.lock}${esc(t('vis.private'))}</span>` : ''}
+          </div>
+          <h3>${esc(p.title)}</h3>
+          <p class="excerpt">${esc(textOf(p.content).slice(0, 180))}</p>
+          <div class="post-meta"><time>${fmtDate(p.createdAt)}</time>${tags ? '<span>·</span>' + tags : ''}</div>
+        </div>
+        ${cover ? `<div class="post-thumb"><img src="${esc(cover)}" alt="" loading="lazy"></div>` : ''}
+      </a>
+      ${admin ? `<div class="card-admin">${visToggle(p.visibility, `data-vis-id="${esc(p.id)}"`)}</div>` : ''}
+    </article>`;
+}
+
+function renderBlogResults() {
+  const list = filteredPosts();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  blogState.page = Math.min(Math.max(1, blogState.page), pages);
+  const slice = list.slice((blogState.page - 1) * PAGE_SIZE, blogState.page * PAGE_SIZE);
+  const filterNote = (blogState.tag || blogState.cat)
+    ? `<div class="filter-note">${blogState.cat ? `${esc(t('blog.filterCat'))}: <strong>${esc(blogState.cat)}</strong>` : ''}
+        ${blogState.tag ? `${esc(t('blog.filterTag'))}: <strong>#${esc(blogState.tag)}</strong>` : ''}
+        <button type="button" data-clear-filter>${esc(t('blog.clear'))}</button></div>` : '';
+  const empty = visiblePosts().length ? t('blog.noResult') : t('blog.empty');
+  return `
+    ${filterNote}
+    <div class="post-list">
+      ${slice.length ? slice.map(postCard).join('') : `<div class="empty">${ICON.doc}<div>${esc(empty)}</div></div>`}
+    </div>
+    ${pages > 1 ? `<nav class="pager" aria-label="Pagination">
+      <button type="button" data-page="${blogState.page - 1}" ${blogState.page === 1 ? 'disabled' : ''} aria-label="Previous">‹</button>
+      ${Array.from({ length: pages }, (_, i) => `<button type="button" data-page="${i + 1}" ${i + 1 === blogState.page ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('')}
+      <button type="button" data-page="${blogState.page + 1}" ${blogState.page === pages ? 'disabled' : ''} aria-label="Next">›</button>
+    </nav>` : ''}`;
+}
+
+function renderBlog() {
+  const cats = [...new Set(visiblePosts().map(catName))];
+  return `
+    <header class="page-head"><h1>${esc(t('blog.title'))}</h1><p>${esc(t('blog.desc'))}</p></header>
+    <div class="blog-tools">
+      <label class="search">${ICON.search}<span class="sr-only">${esc(t('blog.search'))}</span>
+        <input type="search" id="blogSearch" placeholder="${esc(t('blog.search'))}" value="${esc(blogState.q)}">
+      </label>
+      <div class="chips">
+        <button type="button" class="chip ${!blogState.cat ? 'active' : ''}" data-filter-cat="">${esc(t('blog.all'))}</button>
+        ${cats.map(c => `<button type="button" class="chip ${blogState.cat === c ? 'active' : ''}" data-filter-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+    </div>
+    <div id="blogResults">${renderBlogResults()}</div>`;
+}
+
+function renderAside() {
+  const posts = visiblePosts();
+  const cats = {}, tags = {};
+  posts.forEach(p => { cats[catName(p)] = (cats[catName(p)] || 0) + 1; (p.tags || []).forEach(tg => { tags[tg] = (tags[tg] || 0) + 1; }); });
+  const topTags = Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 20);
+  return `
+    <div class="aside-sticky">
+      <section>
+        <h4>${esc(t('blog.recent'))}</h4>
+        <ul class="aside-list">
+          ${posts.slice(0, 5).map(p => `<li><a href="#/post/${encodeURIComponent(p.id)}"><span class="ttl">${p.visibility === 'private' ? '🔒 ' : ''}${esc(p.title)}</span></a></li>`).join('') || '<li><span class="count">—</span></li>'}
+        </ul>
+      </section>
+      <section>
+        <h4>${esc(t('blog.categories'))}</h4>
+        <ul class="aside-list">
+          ${Object.entries(cats).map(([c, n]) => `<li><button type="button" data-filter-cat="${esc(c)}"><span class="ttl">${esc(c)}</span><span class="count">${n}</span></button></li>`).join('') || '<li><span class="count">—</span></li>'}
+        </ul>
+      </section>
+      ${topTags.length ? `<section>
+        <h4>${esc(t('blog.tags'))}</h4>
+        <div class="tag-cloud">${topTags.map(([tg]) => `<button type="button" class="chip" data-filter-tag="${esc(tg)}">#${esc(tg)}</button>`).join('')}</div>
+      </section>` : ''}
+    </div>`;
+}
+
+async function renderPost(id) {
+  const p = await Store.get(id);
+  if (!p || (p.visibility !== 'public' && !Auth.isAdmin())) {
+    return `<a class="back-link" href="#/blog">${ICON.back}${esc(t('blog.back'))}</a>
+      <div class="empty">${ICON.lock}<div>${esc(t('blog.notFound'))}</div></div>`;
+  }
+  const list = visiblePosts();
+  const i = list.findIndex(x => x.id === p.id);
+  const newer = list[i - 1], older = list[i + 1];
+  const admin = Auth.isAdmin();
+  const edited = p.updatedAt && p.updatedAt - p.createdAt > 60000;
+  return `
+    <article class="post">
+      <a class="back-link" href="#/blog">${ICON.back}${esc(t('blog.back'))}</a>
+      <header class="post-header">
+        <div class="meta-top">
+          <button type="button" class="cat-label" data-filter-cat="${esc(catName(p))}">${esc(catName(p))}</button>
+          ${p.visibility === 'private' ? `<span class="lock-badge">${ICON.lock}${esc(t('vis.private'))}</span>` : ''}
+        </div>
+        <h1>${esc(p.title)}</h1>
+        <div class="post-meta"><time>${fmtDate(p.createdAt)}</time>${edited ? `<span>· ${esc(t('blog.updated'))} ${fmtDate(p.updatedAt)}</span>` : ''}</div>
+        ${admin ? `<div class="admin-bar">
+          ${visToggle(p.visibility, `data-vis-id="${esc(p.id)}"`)}
+          <span class="spacer"></span>
+          <a class="btn btn-ghost btn-sm" href="#/write/${encodeURIComponent(p.id)}">${ICON.pen}${esc(t('admin.edit'))}</a>
+          <button class="btn btn-ghost btn-sm btn-danger" type="button" data-delete-id="${esc(p.id)}">${ICON.trash}${esc(t('admin.delete'))}</button>
+        </div>` : ''}
+      </header>
+      <div class="post-content">${sanitize(p.content)}</div>
+      ${(p.tags || []).length ? `<footer class="post-tags">${p.tags.map(tg => `<button type="button" class="chip" data-filter-tag="${esc(tg)}">#${esc(tg)}</button>`).join('')}</footer>` : ''}
+      <nav class="post-nav">
+        ${older ? `<a href="#/post/${encodeURIComponent(older.id)}"><small>← ${esc(t('blog.prev'))}</small>${esc(older.title)}</a>` : '<span></span>'}
+        ${newer ? `<a class="next" href="#/post/${encodeURIComponent(newer.id)}"><small>${esc(t('blog.next'))} →</small>${esc(newer.title)}</a>` : ''}
+      </nav>
+    </article>`;
+}
+
+/* =========================================================
+   Editor (Naver-blog style WYSIWYG, no dependencies)
+   ========================================================= */
+const ed = { id: null, post: null, dirty: false, range: null, tags: [], vis: 'public', autoTimer: null };
+const draftKey = id => `curvemin.draft.${id || 'new'}`;
+const PALETTE = ['#14262c', '#6a7c81', '#23718a', '#45b4d0', '#c4502a', '#ff8a5b', '#d64545', '#2f9e66', '#7b5cd6', '#e0a100', '#ffffff', '#000000'];
+const HILITE = ['#fff1eb', '#ffe2d4', '#eef8fb', '#d6eef4', '#fff6c7', '#e6f6ea', '#f1ecff', '#ffe3e3', '#f1f3f4', 'transparent'];
+
+function editorState() {
+  return {
+    title: $('#edTitle')?.value ?? '', html: $('#edBody')?.innerHTML ?? '',
+    category: $('#edCategory')?.value ?? '', tags: [...ed.tags], visibility: ed.vis,
+  };
+}
+
+async function renderEditor(id, restore) {
+  const post = id ? await Store.get(id) : null;
+  if (id && !post) { location.replace('#/blog'); return ''; }
+  ed.id = id || null; ed.post = post;
+  const st = restore || {
+    title: post?.title || '', html: post ? sanitize(post.content) : '', category: post?.category || '',
+    tags: [...(post?.tags || [])], visibility: post?.visibility || 'public',
+  };
+  ed.tags = st.tags; ed.vis = st.visibility; ed.range = null;
+  const cats = [...new Set(POSTS.map(p => p.category).filter(Boolean))];
+  const tb = (cmd, icon, key) => `<button type="button" class="tb-btn" data-cmd="${cmd}" title="${esc(t(key))}" aria-label="${esc(t(key))}">${icon}</button>`;
+  setTimeout(() => setupEditor(st, !restore), 0);
+  return `
+    <div class="editor">
+      <div class="editor-top">
+        <div class="editor-top-left"><h1>${esc(t(id ? 'ed.editing' : 'ed.new'))}</h1><span class="draft-status" id="draftStatus"></span></div>
+        <div class="editor-top-right">
+          <label class="btn btn-ghost btn-sm file-btn" title=".md / .txt / .html">${ICON.upload}${esc(t('ed.import'))}
+            <input type="file" id="importFile" accept=".md,.markdown,.txt,.html,.htm">
+          </label>
+          <span id="edVisSlot">${visToggle(ed.vis, 'id="edVis"')}</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="edCancel">${esc(t('ed.cancel'))}</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="edDraft">${esc(t('ed.draft'))}</button>
+          <button class="btn btn-accent btn-sm" type="button" id="edPublish">${esc(t(id ? 'ed.update' : 'ed.publish'))}</button>
+        </div>
+      </div>
+
+      <div class="editor-toolbar" id="edToolbar" role="toolbar">
+        <label class="tb-btn tb-photo" title="${esc(t('ed.photo'))}">${ICON.image}${esc(t('ed.photo'))}
+          <input type="file" id="edImage" accept="image/*" multiple hidden>
+        </label>
+        <span class="tb-sep"></span>
+        <select class="tb-select" id="edBlock" aria-label="Block">
+          <option value="p">${esc(t('ed.body'))}</option>
+          <option value="h2">${esc(t('ed.h2'))}</option>
+          <option value="h3">${esc(t('ed.h3'))}</option>
+          <option value="blockquote">${esc(t('ed.quoteBlock'))}</option>
+        </select>
+        <select class="tb-select" id="edSize" aria-label="Size">
+          <option value="3">${esc(t('ed.normal'))}</option>
+          <option value="2">${esc(t('ed.small'))}</option>
+          <option value="5">${esc(t('ed.large'))}</option>
+          <option value="6">${esc(t('ed.xlarge'))}</option>
+        </select>
+        <span class="tb-sep"></span>
+        ${tb('bold', '<b>B</b>', 'ed.bold')}
+        ${tb('italic', '<i style="font-family:Georgia,serif">I</i>', 'ed.italic')}
+        ${tb('underline', '<u>U</u>', 'ed.underline')}
+        ${tb('strikeThrough', '<s>S</s>', 'ed.strike')}
+        <span class="tb-wrap">
+          ${tb('pop-color', 'A<span class="tb-color-bar" style="background:var(--accent)"></span>', 'ed.color')}
+          <div class="tb-pop" id="popColor">${PALETTE.map(c => `<button type="button" class="swatch" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join('')}</div>
+        </span>
+        <span class="tb-wrap">
+          ${tb('pop-hilite', ICON.marker, 'ed.highlight')}
+          <div class="tb-pop" id="popHilite">${HILITE.map(c => `<button type="button" class="swatch" style="background:${c === 'transparent' ? 'linear-gradient(135deg,#fff 45%,#d64545 45% 55%,#fff 55%)' : c}" data-hilite="${c}" aria-label="${c}"></button>`).join('')}</div>
+        </span>
+        <span class="tb-sep"></span>
+        ${tb('justifyLeft', ICON.alignL, 'ed.left')}
+        ${tb('justifyCenter', ICON.alignC, 'ed.center')}
+        ${tb('justifyRight', ICON.alignR, 'ed.right')}
+        <span class="tb-sep"></span>
+        ${tb('insertUnorderedList', ICON.ul, 'ed.ul')}
+        ${tb('insertOrderedList', ICON.ol, 'ed.ol')}
+        ${tb('quote', ICON.quote, 'ed.quote')}
+        ${tb('insertHorizontalRule', ICON.hr, 'ed.hr')}
+        ${tb('link', ICON.link, 'ed.link')}
+        <span class="tb-sep"></span>
+        ${tb('undo', ICON.undo, 'ed.undo')}
+        ${tb('redo', ICON.redo, 'ed.redo')}
+        ${tb('removeFormat', ICON.clear, 'ed.clear')}
+      </div>
+
+      <div class="editor-paper" id="edPaper">
+        <input class="ed-cat" id="edCategory" list="edCats" placeholder="${esc(t('ed.catPh'))}" value="${esc(st.category)}">
+        <datalist id="edCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+        <input class="ed-title" id="edTitle" placeholder="${esc(t('ed.titlePh'))}" value="${esc(st.title)}" maxlength="200">
+        <div class="ed-divider"></div>
+        <div class="ed-body post-content" id="edBody" contenteditable="true" data-ph="${esc(t('ed.bodyPh'))}"></div>
+        <div class="ed-tags" id="edTags"></div>
+        <div class="img-tools" id="imgTools" hidden>
+          <button type="button" data-img-size="s">${esc(t('ed.imgS'))}</button>
+          <button type="button" data-img-size="m">${esc(t('ed.imgM'))}</button>
+          <button type="button" data-img-size="l">${esc(t('ed.imgL'))}</button>
+          <button type="button" data-img-del>${esc(t('ed.imgDel'))}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function setupEditor(st, offerDraft) {
+  const body = $('#edBody'); if (!body) return;
+  body.innerHTML = normalizeBlocks(st.html);
+  updateEmpty();
+  renderTags();
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+
+  // offer to restore an auto-saved draft
+  if (offerDraft) {
+    try {
+      const d = JSON.parse(localStorage.getItem(draftKey(ed.id)) || 'null');
+      if (d && d.savedAt > (ed.post?.updatedAt || 0) && (d.title || textOf(d.html)) && confirm(t('ed.restore', { time: fmtTime(d.savedAt) }))) {
+        $('#edTitle').value = d.title; body.innerHTML = normalizeBlocks(sanitize(d.html)); updateEmpty();
+        $('#edCategory').value = d.category || ''; ed.tags = d.tags || []; ed.vis = d.visibility || 'public';
+        renderTags(); refreshVis(); ed.dirty = true;
+      }
+    } catch { /* ignore broken draft */ }
+  }
+
+  const toolbar = $('#edToolbar');
+  toolbar.addEventListener('mousedown', e => { if (e.target.closest('button.tb-btn, .swatch')) e.preventDefault(); });
+  toolbar.addEventListener('click', e => {
+    const sw = e.target.closest('.swatch');
+    if (sw) {
+      if (sw.dataset.color) exec('foreColor', sw.dataset.color, true);
+      if (sw.dataset.hilite) exec('hiliteColor', sw.dataset.hilite, true);
+      closePops(); return;
+    }
+    const b = e.target.closest('[data-cmd]'); if (!b) return;
+    const cmd = b.dataset.cmd;
+    if (cmd === 'pop-color' || cmd === 'pop-hilite') {
+      const pop = $(cmd === 'pop-color' ? '#popColor' : '#popHilite');
+      const open = pop.classList.contains('open'); closePops(); if (!open) pop.classList.add('open'); return;
+    }
+    if (cmd === 'quote') { exec('formatBlock', queryBlock() === 'blockquote' ? '<p>' : '<blockquote>'); return; }
+    if (cmd === 'link') {
+      const url = (prompt(t('ed.linkPrompt'), 'https://') || '').trim();
+      if (!/^(https?:\/\/\S+|mailto:\S+)$/i.test(url)) return;
+      restoreRange();
+      if (getSelection().isCollapsed) exec('insertHTML', `<a href="${esc(url)}">${esc(url)}</a>`);
+      else exec('createLink', url);
+      return;
+    }
+    exec(cmd);
+  });
+  $('#edBlock').addEventListener('change', e => { exec('formatBlock', `<${e.target.value}>`); });
+  $('#edSize').addEventListener('change', e => { exec('fontSize', e.target.value, true); });
+  $('#edImage').addEventListener('change', e => { insertImages(e.target.files); e.target.value = ''; });
+
+  body.addEventListener('input', () => { updateEmpty(); markDirty(); });
+  body.addEventListener('keyup', saveRange);
+  body.addEventListener('mouseup', saveRange);
+  body.addEventListener('focus', closePops);
+  $('#edTitle').addEventListener('input', markDirty);
+  $('#edCategory').addEventListener('input', markDirty);
+  $('#edTitle').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); body.focus(); } });
+
+  // paste: images -> upload; html -> sanitized
+  body.addEventListener('paste', e => {
+    const files = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/'));
+    if (files.length) { e.preventDefault(); saveRange(); insertImages(files); return; }
+    const html = e.clipboardData?.getData('text/html');
+    if (html) { e.preventDefault(); document.execCommand('insertHTML', false, sanitize(html)); markDirty(); }
+  });
+  // drag & drop images
+  body.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); body.classList.add('drag-over'); } });
+  body.addEventListener('dragleave', () => body.classList.remove('drag-over'));
+  body.addEventListener('drop', e => {
+    body.classList.remove('drag-over');
+    const files = [...e.dataTransfer.files].filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+    e.preventDefault();
+    const r = document.caretRangeFromPoint?.(e.clientX, e.clientY);
+    if (r) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); saveRange(); }
+    insertImages(files);
+  });
+
+  // image size / delete tools
+  const tools = $('#imgTools'); let selImg = null;
+  const hideTools = () => { tools.hidden = true; selImg?.classList.remove('is-selected'); selImg = null; };
+  body.addEventListener('click', e => {
+    const img = e.target.closest('img');
+    if (!img) { hideTools(); return; }
+    hideTools(); selImg = img; img.classList.add('is-selected');
+    const paper = $('#edPaper').getBoundingClientRect(), r = img.getBoundingClientRect();
+    tools.style.left = `${r.left - paper.left + 8}px`; tools.style.top = `${r.top - paper.top + 8}px`;
+    const fig = img.closest('figure');
+    $$('[data-img-size]', tools).forEach(b => b.setAttribute('aria-pressed', String(!!fig?.classList.contains('size-' + b.dataset.imgSize))));
+    tools.hidden = false;
+  });
+  tools.addEventListener('mousedown', e => e.preventDefault());
+  tools.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !selImg) return;
+    let fig = selImg.closest('figure');
+    if (!fig) { fig = document.createElement('figure'); fig.className = 'post-img size-l'; selImg.replaceWith(fig); fig.append(selImg); }
+    if (b.hasAttribute('data-img-del')) fig.remove();
+    else { fig.classList.remove('size-s', 'size-m', 'size-l'); fig.classList.add('size-' + b.dataset.imgSize); }
+    hideTools(); markDirty();
+  });
+
+  // tags
+  $('#edTags').addEventListener('keydown', e => {
+    if (e.target.id !== 'edTagInput') return;
+    const inp = e.target;
+    if ((e.key === 'Enter' || e.key === ',') && !e.isComposing) {
+      e.preventDefault();
+      const v = inp.value.trim().replace(/^#/, '').replace(/,/g, '');
+      if (v && !ed.tags.includes(v)) { ed.tags.push(v); renderTags(); markDirty(); $('#edTagInput').focus(); }
+      else inp.value = '';
+    } else if (e.key === 'Backspace' && !inp.value && ed.tags.length) { ed.tags.pop(); renderTags(); markDirty(); $('#edTagInput').focus(); }
+  });
+  $('#edTags').addEventListener('click', e => {
+    const x = e.target.closest('[data-tag-del]'); if (!x) return;
+    ed.tags.splice(+x.dataset.tagDel, 1); renderTags(); markDirty();
+  });
+
+  // top buttons
+  $('#edVisSlot').addEventListener('click', e => { if (!e.target.closest('#edVis')) return; ed.vis = ed.vis === 'public' ? 'private' : 'public'; refreshVis(); markDirty(); });
+  $('#edCancel').addEventListener('click', () => { location.hash = ed.id ? `#/post/${encodeURIComponent(ed.id)}` : '#/blog'; });
+  $('#edDraft').addEventListener('click', () => { if (saveDraft()) toast(t('ed.draftSaved')); });
+  $('#edPublish').addEventListener('click', publish);
+  $('#importFile').addEventListener('change', importFile);
+
+  if (!$('#edTitle').value) $('#edTitle').focus();
+}
+
+function renderTags() {
+  const box = $('#edTags'); if (!box) return;
+  box.innerHTML = ed.tags.map((tg, i) => `<span class="chip">#${esc(tg)}<button type="button" data-tag-del="${i}" aria-label="remove">×</button></span>`).join('')
+    + `<input id="edTagInput" placeholder="${esc(t('ed.tagsPh'))}">`;
+}
+function refreshVis() { const s = $('#edVisSlot'); if (s) s.innerHTML = visToggle(ed.vis, 'id="edVis"'); }
+function closePops() { $$('.tb-pop.open').forEach(p => p.classList.remove('open')); }
+function saveRange() {
+  const s = getSelection(), body = $('#edBody');
+  if (body && s.rangeCount && body.contains(s.anchorNode)) ed.range = s.getRangeAt(0).cloneRange();
+  updateToolbarState();
+}
+function restoreRange() {
+  const body = $('#edBody'); body.focus();
+  const s = getSelection();
+  if (ed.range && body.contains(ed.range.startContainer)) { s.removeAllRanges(); s.addRange(ed.range); }
+  else { const r = document.createRange(); r.selectNodeContents(body); r.collapse(false); s.removeAllRanges(); s.addRange(r); }
+}
+function exec(cmd, val = null, css = false) {
+  restoreRange();
+  document.execCommand('styleWithCSS', false, css);
+  document.execCommand(cmd, false, val);
+  document.execCommand('styleWithCSS', false, false);
+  saveRange(); markDirty();
+}
+function queryBlock() { return (document.queryCommandValue('formatBlock') || 'p').toLowerCase().replace(/[<>]/g, ''); }
+function updateToolbarState() {
+  const tb = $('#edToolbar'); if (!tb) return;
+  for (const c of ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList', 'justifyLeft', 'justifyCenter', 'justifyRight']) {
+    const b = $(`[data-cmd="${c}"]`, tb); if (b) b.setAttribute('aria-pressed', String(document.queryCommandState(c)));
+  }
+  const blk = queryBlock(); const sel = $('#edBlock');
+  if (sel) sel.value = ['h2', 'h3', 'blockquote'].includes(blk) ? blk : 'p';
+  const q = $('[data-cmd="quote"]', tb); if (q) q.setAttribute('aria-pressed', String(blk === 'blockquote'));
+}
+document.addEventListener('selectionchange', () => { const b = $('#edBody'); if (b && document.activeElement === b) saveRange(); });
+
+async function insertImages(fileList) {
+  const files = [...fileList].filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  toast(t('ed.uploading'));
+  let html = '';
+  for (const f of files) {
+    const src = await Store.uploadImage(f);
+    html += `<figure class="post-img size-l"><img src="${src}" alt=""></figure>`;
+  }
+  exec('insertHTML', html + '<p><br></p>');
+}
+
+function markDirty() {
+  ed.dirty = true;
+  clearTimeout(ed.autoTimer);
+  ed.autoTimer = setTimeout(() => {
+    if (current.page !== 'write') return;
+    if (saveDraft(true)) { const s = $('#draftStatus'); if (s) s.textContent = `${t('ed.autoSaved')} · ${fmtTime(Date.now())}`; }
+  }, 1500);
+}
+function saveDraft(silent) {
+  const st = editorState();
+  try { localStorage.setItem(draftKey(ed.id), JSON.stringify({ ...st, savedAt: Date.now() })); return true; }
+  catch {
+    if (!silent) toast(t('ed.storageFull'));
+    else { const s = $('#draftStatus'); if (s) s.textContent = t('ed.storageFull'); }
+    return false;
+  }
+}
+const clearDraft = () => localStorage.removeItem(draftKey(ed.id));
+const cleanBody = html => normalizeBlocks(sanitize(html)).replace(/(<p><br><\/p>\s*)+$/i, '').trim();
+function updateEmpty() {
+  const b = $('#edBody'); if (!b) return;
+  if (!b.firstElementChild && !b.textContent) {
+    b.innerHTML = '<p><br></p>';
+    if (document.activeElement === b) { const r = document.createRange(); r.setStart(b.firstChild, 0); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  }
+  b.classList.toggle('is-empty', !b.textContent.trim() && !b.querySelector('img, hr'));
+}
+
+async function publish() {
+  const title = $('#edTitle').value.trim();
+  if (!title) { toast(t('ed.needTitle')); $('#edTitle').focus(); return; }
+  const isNew = !ed.post;
+  const p = ed.post ? { ...ed.post } : { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), createdAt: Date.now() };
+  Object.assign(p, { title, content: cleanBody($('#edBody').innerHTML), category: $('#edCategory').value.trim(), tags: [...ed.tags], visibility: ed.vis });
+  await Store.save(p);
+  clearTimeout(ed.autoTimer); clearDraft(); ed.dirty = false;
+  await loadPosts();
+  toast(t(isNew ? 'ed.published' : 'ed.saved'));
+  location.hash = `#/post/${encodeURIComponent(p.id)}`;
+}
+
+async function importFile(e) {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const text = await f.text();
+    const { meta, body } = parseFrontMatter(text);
+    const isHtml = /\.html?$/i.test(f.name);
+    const html = isHtml ? sanitize((/<body[^>]*>([\s\S]*)<\/body>/i.exec(body) || [null, body])[1]) : sanitize(md2html(body));
+    if (meta.title) $('#edTitle').value = meta.title;
+    if (meta.category) $('#edCategory').value = meta.category;
+    if (Array.isArray(meta.tags)) { ed.tags = [...new Set([...ed.tags, ...meta.tags])]; renderTags(); }
+    if (meta.visibility === 'private' || meta.visibility === 'public') { ed.vis = meta.visibility; refreshVis(); }
+    const bodyEl = $('#edBody');
+    const hasContent = textOf(bodyEl.innerHTML) || bodyEl.querySelector('img');
+    bodyEl.innerHTML = hasContent ? bodyEl.innerHTML + html : html;
+    $$('img', bodyEl).forEach(img => { if (!img.closest('figure')) { const fig = document.createElement('figure'); fig.className = 'post-img size-l'; img.replaceWith(fig); fig.append(img); } });
+    updateEmpty(); markDirty(); toast(t('ed.imported'));
+  } catch { toast(t('ed.importFail')); }
+}
+
+/* =========================================================
+   Router  (#/about · #/research · #/career · #/blog · #/post/:id · #/write[/:id])
+   ========================================================= */
+const PAGES = ['home', 'background', 'research', 'blog', 'post', 'write'];
+const PAGE_ALIAS = { career: 'background', about: 'home' };
+let current = { page: null, arg: null };
+let suppressNext = false;
+const parseHash = () => {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [raw, ...rest] = h.split('/');
+  const page = PAGE_ALIAS[raw] || raw;
+  return { page: PAGES.includes(page) ? page : 'home', arg: rest.length ? decodeURIComponent(rest.join('/')) : null };
+};
+const sameRoute = (a, b) => a.page === b.page && a.arg === b.arg;
+
+function setActiveNav(r) {
+  const navPage = ['post', 'write'].includes(r.page) ? 'blog' : r.page;
+  $$('.nav-tabs a').forEach(a => {
+    const on = a.dataset.nav === navPage;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  return navPage;
+}
+
+async function route(opts = {}) {
+  const next = parseHash();
+  if (suppressNext) { suppressNext = false; if (sameRoute(next, current)) return; }
+  if (!opts.rerender && current.page === 'write' && ed.dirty && !sameRoute(next, current)) {
+    if (!confirm(t('ed.leave'))) {
+      suppressNext = true;
+      location.hash = current.arg ? `#/write/${encodeURIComponent(current.arg)}` : '#/write';
+      return;
+    }
+    ed.dirty = false; clearTimeout(ed.autoTimer);
+  }
+  if (next.page === 'write' && !Auth.isAdmin()) { location.replace('#/blog'); return; }
+
+  const y = window.scrollY;
+  const restore = opts.rerender && next.page === 'write' && current.page === 'write' ? editorState() : null;
+  const wasDirty = ed.dirty;
+  current = next;
+  document.body.classList.remove('nav-open');
+
+  let html = '', title = '';
+  const withAside = next.page === 'blog' || next.page === 'post';
+  switch (next.page) {
+    case 'research': html = renderResearch(); break;
+    case 'blog': html = renderBlog(); break;
+    case 'post': {
+      html = await renderPost(next.arg);
+      const p = POSTS.find(x => x.id === next.arg);
+      title = p && (p.visibility === 'public' || Auth.isAdmin()) ? p.title : '';
+      break;
+    }
+    case 'write': html = await renderEditor(next.arg, restore); ed.dirty = restore ? wasDirty : false; break;
+    case 'background': html = renderBackground(); break;
+    default: html = renderHome();
+  }
+  if (!sameRoute(next, parseHash())) return; // user navigated again while we were loading
+  layout.classList.toggle('with-aside', withAside);
+  view.classList.toggle('is-home', current.page === 'home');
+  view.innerHTML = html;
+  if (!opts.rerender) { view.style.animation = 'none'; void view.offsetWidth; view.style.animation = ''; }
+  aside.innerHTML = withAside ? renderAside() : '';
+  const navPage = setActiveNav(current);
+  document.title = `${title ? title + ' · ' : ''}${t('name')} · ${t('nav.' + navPage)}`;
+  window.scrollTo({ top: opts.rerender ? y : 0, behavior: 'instant' });
+}
+
+/* =========================================================
+   Global events
+   ========================================================= */
+document.addEventListener('click', async e => {
+  const el = e.target;
+
+  const langBtn = el.closest('[data-lang]');
+  if (langBtn) {
+    if (langBtn.dataset.lang !== lang) {
+      lang = langBtn.dataset.lang; localStorage.setItem(LANG_KEY, lang);
+      applyStatic(); route({ rerender: true });
+    }
+    return;
+  }
+
+  const vis = el.closest('[data-vis-id]');
+  if (vis) {
+    e.preventDefault();
+    const p = await Store.get(vis.dataset.visId); if (!p) return;
+    p.visibility = p.visibility === 'public' ? 'private' : 'public';
+    await Store.save(p); await loadPosts();
+    toast(t(p.visibility === 'public' ? 'vis.nowPublic' : 'vis.nowPrivate'));
+    route({ rerender: true }); return;
+  }
+
+  const del = el.closest('[data-delete-id]');
+  if (del) {
+    if (!confirm(t('admin.deleteConfirm'))) return;
+    await Store.remove(del.dataset.deleteId); await loadPosts();
+    toast(t('admin.deleted')); location.hash = '#/blog'; return;
+  }
+
+  const fc = el.closest('[data-filter-cat]'), ft = el.closest('[data-filter-tag]');
+  if (fc || ft) {
+    e.preventDefault();
+    if (fc) blogState.cat = fc.dataset.filterCat || null;
+    if (ft) blogState.tag = blogState.tag === ft.dataset.filterTag ? null : ft.dataset.filterTag;
+    blogState.page = 1;
+    if (current.page === 'blog') route({ rerender: true }); else location.hash = '#/blog';
+    return;
+  }
+  if (el.closest('[data-clear-filter]')) { blogState.cat = blogState.tag = null; blogState.page = 1; route({ rerender: true }); return; }
+
+  const pg = el.closest('[data-page]');
+  if (pg && !pg.disabled) { blogState.page = +pg.dataset.page; route(); return; }
+
+  const gt = el.closest('[data-goal-toggle]');
+  if (gt) {
+    goalOpen = !goalOpen;
+    gt.setAttribute('aria-expanded', String(goalOpen));
+    gt.querySelector('span').textContent = t(goalOpen ? 'goal.hide' : 'goal.archive');
+    const box = $('#goalArchive'); if (box) box.hidden = !goalOpen;
+    return;
+  }
+  if (el.closest('[data-close]')) { closeModals(); return; }
+  if (!el.closest('.tb-wrap')) closePops();
+});
+
+// search: update only the result list, so Korean (IME) typing is not interrupted
+document.addEventListener('input', e => {
+  if (e.target.id !== 'blogSearch') return;
+  blogState.q = e.target.value; blogState.page = 1;
+  const r = $('#blogResults'); if (r) r.innerHTML = renderBlogResults();
+});
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-photo]')) openModal('photoModal');
+  if (document.body.classList.contains('nav-open') && !e.target.closest('.site-header')) document.body.classList.remove('nav-open');
+});
+$('#adminBtn').addEventListener('click', () => {
+  if (Auth.isAdmin()) { if (current.page !== 'write') location.hash = '#/write'; return; }
+  openModal('adminModal');
+});
+$('#adminEnter').addEventListener('click', () => {
+  Auth.login(); closeModals(); applyStatic(); toast(t('admin.entered')); route({ rerender: true });
+});
+$('#logoutBtn').addEventListener('click', () => {
+  if (current.page === 'write' && ed.dirty && !confirm(t('ed.leave'))) return;
+  ed.dirty = false; Auth.logout(); applyStatic(); toast(t('admin.exited'));
+  if (current.page === 'write') location.hash = '#/blog'; else route({ rerender: true });
+});
+$('#menuBtn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModals(); closePops(); document.body.classList.remove('nav-open'); } });
+window.addEventListener('hashchange', () => route());
+window.addEventListener('beforeunload', e => { if (current.page === 'write' && ed.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* =========================================================
+   Boot
+   ========================================================= */
+async function seedIfEmpty() {
+  if (localStorage.getItem('curvemin.seeded')) return;
+  localStorage.setItem('curvemin.seeded', '1');
+  if ((await Store.list()).length) return;
+  await Store.save({
+    id: 'welcome', createdAt: Date.now(), category: '공지', tags: ['blog', 'sample'], visibility: 'public',
+    title: '블로그를 시작합니다 (샘플 글)',
+    content: '<p>이 글은 미리보기용 샘플입니다. 페이지 맨 아래 <strong>자물쇠 아이콘</strong>을 눌러 관리자 미리보기를 켜면, 글쓰기·수정·삭제와 <strong>공개/비공개 전환</strong>을 시험해 볼 수 있습니다.</p><h2>글쓰기 방법</h2><ul><li>위쪽의 <strong>글쓰기</strong> 버튼으로 에디터를 엽니다.</li><li>사진은 <strong>사진</strong> 버튼, 끌어다 놓기, 붙여넣기로 넣을 수 있습니다.</li><li>Markdown(.md) 파일을 <strong>파일 불러오기</strong>로 가져올 수도 있습니다.</li></ul><blockquote>이 샘플 글은 언제든 삭제해도 됩니다.</blockquote>',
+  });
+}
+
+(async () => {
+  applyStatic();
+  route(); // profile pages do not need storage: show them right away
+  try { await seedIfEmpty(); await loadPosts(); } catch (e) { console.warn(e); }
+  if (["blog", "post", "write"].includes(current.page)) route({ rerender: true });
+})();
+})();
+</script>
 </body>
 </html>
